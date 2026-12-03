@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>七上历史 · 选择题题库【深圳】</title>
+<style>
+/* 标题衬线：优先思源宋体，回退系统宋体 */
+@font-face{font-family:"HeroSerif";src:local("Source Han Serif SC"),local("Source Han Serif CN"),local("Noto Serif SC"),local("Noto Serif CJK SC"),local("Songti SC"),local("SimSun"),local("STSong");font-display:swap}
+:root{
+  --serif:"HeroSerif","Songti SC","STSong","SimSun",serif;
+  --paper:#f3f0e6; --card:#fffdf6; --card2:#f8f5eb;
+  --ink:#1f1d19; --ink2:#565044; --ink3:#877e6f; --ink4:#b3a996;
+  --line:#e4dbc5; --line2:#d0c6ac;
+  --green:#2f5a44; --green2:#244834; --green-soft:#e6efe7;
+  --red:#a63a26; --red-soft:#f9e7e1;
+  --gold:#9c7a24; --gold-soft:#f7efd8;
+  --blue:#3a6288; --blue-soft:#e9eef5;
+  --purple:#6a4d8c; --purple-soft:#efe9f7;
+  --shadow:0 1px 2px rgba(60,50,35,.04),0 12px 32px -14px rgba(60,50,35,.18);
+  --r:16px;
+  --fs-stem:17px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.ic{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.ic.lg{width:19px;height:19px;flex:0 0 19px}
+.ic.sm{width:12px;height:12px;flex:0 0 12px}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+
+/* ===== 顶栏 ===== */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(244,241,232,.93);
+  backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.tbin{max-width:1080px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:12px}
+.logo{width:32px;height:32px;border-radius:9px;flex:0 0 32px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#3a6b51,#264a36);box-shadow:0 1px 3px rgba(38,74,54,.35)}
+.logo svg{width:18px;height:18px}
+.brand{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand b{font-size:14.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.brand .city{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  color:#fff;background:var(--red);padding:1.5px 6px;border-radius:4px;line-height:1.5;
+  vertical-align:1px;flex:0 0 auto}
+.brand span{font-size:11px;color:var(--ink3);white-space:nowrap}
+.navs{margin-left:auto;display:flex;align-items:center;gap:3px}
+.nv{padding:7px 13px;border-radius:9px;font-size:13.5px;color:var(--ink2);transition:.14s;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px}
+.nv .ic{opacity:.7}
+.nv.on .ic{opacity:1}
+.nv:hover{background:#eae4d5}
+.nv.on{background:var(--green);color:#fff}
+.hud{margin-left:8px;padding-left:12px;border-left:1px solid var(--line);display:flex;gap:11px}
+.hud span{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.hud b{color:var(--green);font-variant-numeric:tabular-nums}
+
+/* ===== Hero ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:44px;align-items:center;padding:48px 0 28px}
+.hero-main{min-width:0}
+.cw{position:relative}
+.cw img{width:100%;display:block;border-radius:4px;background:#f7f4ea;
+  box-shadow:0 2px 6px rgba(60,50,35,.14),0 22px 44px -18px rgba(60,50,35,.4)}
+.cw .cap{margin-top:12px;text-align:center;line-height:1.5;display:flex;flex-direction:column;gap:1px}
+.cw .cap b{font-size:11px;color:var(--ink2);font-weight:600}
+.cw .cap span{font-size:10px;color:var(--ink4)}
+.tags{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tg{padding:5px 12px;border-radius:99px;font-size:11.5px;font-weight:600}
+.tg.red{background:var(--red);color:#fff}
+.tg.out{border:1px solid var(--line2);color:var(--ink2)}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.3;letter-spacing:-.005em;
+  font-weight:700;margin-bottom:20px;color:#1e1c18;text-align:left;max-width:560px;
+  text-wrap:balance;word-break:keep-all}
+.hero h1 .ln{display:block}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1 .cm{color:var(--red);font-weight:400}
+.hero .sub{font-size:14.5px;color:var(--ink2);line-height:1.9;max-width:590px;margin-bottom:26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 21px;border-radius:10px;
+  font-size:13.5px;font-weight:600;transition:.15s;border:1px solid transparent;white-space:nowrap}
+.btn.pri{background:var(--green);color:#fff}
+.btn.pri:hover{background:var(--green2)}
+.btn.gho{background:var(--card);border-color:var(--line2);color:var(--ink2)}
+.btn.gho:hover{border-color:var(--ink3)}
+.btn.sm{padding:9px 16px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.st .n{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.18;font-variant-numeric:tabular-nums}
+.st .n small{font-size:10.5px;font-weight:500;color:var(--ink3);margin-left:1px}
+.st .l{font-size:11px;color:var(--ink3)}
+
+
+/* ===== 区块 ===== */
+.sec{margin-top:56px}
+.sh{display:flex;align-items:baseline;gap:11px;margin-bottom:6px;flex-wrap:wrap}
+.sn{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.12em}
+.sh h2{font-size:23px;font-family:var(--serif);letter-spacing:.01em;font-weight:700}
+.sh .rt{margin-left:auto;font-size:12px;color:var(--ink3);cursor:pointer;font-weight:500}
+.sh .rt:hover{color:var(--red)}
+.ssub{font-size:12.5px;color:var(--ink3);margin:0 0 18px 33px}
+
+/* ===== 入口 ===== */
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.mode{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:21px 22px;transition:.17s;display:flex;flex-direction:column;gap:4px;min-height:150px}
+.mode:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.mode .idx{font-size:10.5px;color:var(--ink3);letter-spacing:.14em;font-weight:600}
+.mode h3{font-size:18px;margin:1px 0 0;display:flex;align-items:center;gap:7px}
+.mode h3 .ic{color:var(--green);opacity:.85}
+.mode:hover h3 .ic{opacity:1}
+.mode h3 .nt{font-size:9.5px;background:var(--red);color:#fff;padding:1px 5px;border-radius:4px;
+  margin-left:6px;vertical-align:2px;font-weight:700;letter-spacing:.04em}
+.mode p{margin:3px 0 9px;font-size:12.8px;color:var(--ink2);line-height:1.65}
+.mode .mt{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.mode .mt i{font-style:normal;font-size:10.5px;padding:2.5px 8px;border-radius:5px;
+  background:var(--gold-soft);color:#8a6a1e;font-weight:600}
+.mode .go{font-size:11.5px;color:var(--ink3);font-weight:600;margin-top:9px}
+.mode .ser{position:absolute;right:20px;top:17px;font-size:27px;font-weight:700;color:#eae3d2;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;transition:.17s}
+.mode:hover .ser{color:#dbc9a4}
+.mode.hi{background:linear-gradient(150deg,#fdfbf4,#f1f7f2);border-color:#cfe1d5}
+.mode.hi .ser{color:#cfe1d5}
+
+/* ===== 栅格 ===== */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;transition:.14s;display:flex;flex-direction:column;gap:2px;min-height:62px;justify-content:center}
+.tile:hover{border-color:var(--green);background:#fefdf8}
+.tile b{font-size:13.5px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile span{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile.dim{background:#f8f5ec}
+.tile.dim b{color:var(--ink2)}
+
+/* ===== 单元课时 ===== */
+.ub{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:11px;overflow:hidden}
+.uh{display:flex;align-items:center;gap:14px;padding:16px 20px;text-align:left;width:100%}
+.uh:hover{background:#fefdf8}
+.un{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:var(--gold-soft);color:#8a6a1e}
+.un.u2{background:var(--green-soft);color:var(--green)}
+.un.u3{background:var(--blue-soft);color:var(--blue)}
+.un.u4{background:var(--red-soft);color:var(--red)}
+.ui b{display:block;font-size:14.5px}
+.ui span{font-size:11.5px;color:var(--ink3)}
+.uc{margin-left:auto;font-size:11.5px;color:var(--ink3);text-align:right;font-variant-numeric:tabular-nums}
+.uc b{display:block;font-size:15px;color:var(--ink)}
+.expbtn{display:inline-flex;align-items:center;gap:5px;margin-left:12px;padding:6px 13px;
+  border-radius:99px;background:var(--green-soft);border:1px solid #cfe1d5;
+  color:var(--green);font-size:11.5px;font-weight:600;white-space:nowrap;transition:.15s;flex:0 0 auto}
+.ub:hover .expbtn{background:var(--green);border-color:var(--green);color:#fff}
+.ub.open .expbtn{background:var(--card2);border-color:var(--line2);color:var(--ink2)}
+.car{font-size:9px;transition:.2s;transform:rotate(0deg)}
+.ub.open .car{transform:rotate(180deg)}
+.ub.open .etxt{font-size:0}
+.ub.open .etxt::after{content:"收起";font-size:11.5px}
+.ls{display:none;border-top:1px solid var(--line);padding:9px 13px 14px}
+.ub.open .ls{display:block}
+.lr{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;text-align:left;width:100%}
+.lr:hover{background:#f4f0e3}
+.lr .ln{font-size:11px;color:var(--ink3);min-width:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.lr .lt{font-size:13.5px;font-weight:600}
+.lr .lc{margin-left:auto;font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.pr{display:flex;flex-wrap:wrap;gap:5px;padding:0 11px 10px 60px}
+.pc{padding:4px 10px;border-radius:6px;background:#f1ecdd;font-size:11px;color:var(--ink2)}
+.pc:hover{background:var(--green);color:#fff}
+
+/* ===== 排行 ===== */
+.ranks{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rk{display:flex;align-items:center;gap:12px;padding:11px 18px;text-align:left;width:100%;
+  border-bottom:1px solid #f0ead9;transition:.13s}
+.rk:last-child{border-bottom:none}
+.rk:hover{background:#fefdf8}
+.rk .r{width:20px;font-size:11.5px;font-weight:700;color:var(--ink4);font-variant-numeric:tabular-nums}
+.rk:nth-child(-n+3) .r{color:var(--red)}
+.rk .t{font-size:13.5px;font-weight:600;min-width:170px}
+.rk .t s{text-decoration:none;font-weight:400;color:var(--ink3);font-size:10.5px;margin-left:6px}
+.rk .bar{flex:1;height:4px;background:#efe8d9;border-radius:2px;overflow:hidden;max-width:280px}
+.rk .bar i{display:block;height:100%;background:linear-gradient(90deg,#dbc59b,#35604a)}
+.rk .c{font-size:10.5px;color:var(--ink3);white-space:nowrap;min-width:78px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== 页面 ===== */
+.page{display:none}.page.on{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);padding:8px 0;margin-top:14px}
+.back:hover{color:var(--red)}
+.back::before{content:"←";font-size:13px}
+
+/* ===== 练习头 + 计时 ===== */
+.ph{position:sticky;top:53px;z-index:50;background:rgba(244,241,232,.96);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:11px 0 9px}
+.phrow{display:flex;align-items:center;gap:12px}
+.phrow .pt{font-size:15px;font-weight:700;line-height:1.35;font-family:var(--serif);letter-spacing:.01em}
+.phrow .ps{font-size:11px;color:var(--ink3)}
+.timer{margin-left:auto;display:flex;align-items:center;gap:7px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+.timer .ti{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink)}
+.timer .tl{font-size:9.5px;color:var(--ink4);letter-spacing:.06em}
+.timer.pause .ti{color:var(--ink4)}
+.pb{height:3px;background:#e9e2d2;margin-top:8px;overflow:hidden;border-radius:2px}
+.pb i{display:block;height:100%;background:var(--green);transition:width .3s}
+.qprog{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ===== 题目 ===== */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 28px 22px;margin-top:22px;box-shadow:var(--shadow)}
+.qm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font-size:10.5px;padding:2.5px 9px;border-radius:5px;background:#f1ecdd;color:var(--ink2);font-weight:500}
+.chip.u1{background:var(--gold-soft);color:#8a6a1e}
+.chip.u2{background:var(--green-soft);color:var(--green)}
+.chip.u3{background:var(--blue-soft);color:var(--blue)}
+.chip.u4{background:var(--red-soft);color:var(--red)}
+.chip.hard{background:#f8e8e3;color:var(--red)}
+.chip.img{background:#efe9f7;color:#6a4d8c}
+.qn{margin-left:8px;font-size:11px;color:var(--ink4);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.qid{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;
+  font-weight:700;letter-spacing:.03em;color:var(--ink3);background:var(--card2);
+  border:1px solid var(--line);border-radius:5px;padding:2px 7px;cursor:pointer;
+  font-variant-numeric:tabular-nums;transition:.13s;white-space:nowrap}
+.qid:hover{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+.qid .ic{opacity:.55}
+.qid:hover .ic{opacity:1}
+.stem{font-size:var(--fs-stem);line-height:1.9;letter-spacing:.004em}
+.stem p{margin:0 0 9px}
+.stem .passage-table{border-collapse:collapse;width:100%;margin:13px 0;font-size:13px}
+.stem .passage-table td{border:1px solid var(--line2);padding:8px 10px;vertical-align:top;line-height:1.62}
+.stem .passage-table tr:first-child td{background:#f5f0e3;font-weight:600}
+.qimg{display:block;max-width:100%;max-height:340px;margin:14px auto;border-radius:6px;
+  border:1px solid var(--line);background:#fff}
+.opts{display:grid;gap:8px;margin:19px 0 2px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1px solid var(--line);
+  border-radius:11px;background:#fff;text-align:left;transition:.13s;font-size:15px;
+  line-height:1.7;width:100%}
+.opt:hover:not(.locked){border-color:var(--line2);background:#fffdf6}
+.opt .k{flex:0 0 22px;height:22px;border-radius:6px;background:#f1ecdd;color:var(--ink2);
+  font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.opt .v{flex:1;min-width:0}
+.opt .v img{display:block;max-width:200px;max-height:160px;margin:6px 0;border-radius:5px}
+.opt.right{border-color:#6f9b82;background:var(--green-soft)}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{border-color:#c4straw;border-color:#c8806e;background:var(--red-soft)}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt.dim{opacity:.5}
+.opt.locked{cursor:default}
+
+/* ===== 解析 ===== */
+.exp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:none}
+.exp.on{display:block;animation:fin .25s}
+@keyframes fin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.ansb{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);
+  border-radius:10px;padding:12px 15px;margin-bottom:15px;flex-wrap:wrap}
+.ansb .lb{font-size:11px;color:var(--ink3);font-weight:600}
+.ansb .lt2{width:24px;height:24px;border-radius:6px;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:0 0 24px}
+.ansb .tx{font-size:13.5px;font-weight:600;flex:1;min-width:120px}
+.ansb.bad .lt2{background:var(--red)}
+.es{margin-bottom:17px}.es:last-child{margin-bottom:0}
+.eh{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:2.5px 9px;
+  border-radius:5px;background:#f0ead8;color:#7a6a45;margin-bottom:9px}
+.eh.g{background:var(--green-soft);color:var(--green)}
+.eh.r{background:var(--red-soft);color:var(--red)}
+.eh.b{background:var(--blue-soft);color:var(--blue)}
+.eh.y{background:var(--gold-soft);color:#8a6a1e}
+.eb{font-size:13.5px;color:var(--ink2);line-height:1.85;white-space:pre-wrap}
+.ox{display:flex;gap:9px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;
+  background:#fff;margin-bottom:6px;font-size:12.8px;line-height:1.72}
+.ox:last-child{margin-bottom:0}
+.ox .mk{flex:0 0 18px;height:18px;border-radius:5px;display:grid;place-items:center;
+  font-size:10px;font-weight:700;margin-top:3px}
+.ox.y .mk{background:var(--green);color:#fff}
+.ox.n .mk{background:#c8806e;color:#fff}
+.ox .tk{color:var(--ink2);min-width:0}
+.ox .tk b{color:var(--ink);font-weight:700}
+.ox.na{opacity:.55}
+.errb{background:var(--red-soft);border:1px solid #e9c9bf;border-radius:9px;padding:11px 14px;
+  font-size:12.8px;color:#7d3524;line-height:1.78}
+.memb{background:var(--green-soft);border:1px solid #cfe1d5;border-radius:9px;padding:11px 14px;
+  font-size:13px;color:#294c3b;line-height:1.78;font-weight:500}
+.tl{display:flex;gap:6px;flex-wrap:wrap}
+.tl i{font-style:normal;font-size:10.5px;padding:2.5px 9px;border-radius:99px;
+  border:1px solid var(--line2);color:var(--ink2);background:#fff}
+.ml{font-size:10.5px;color:var(--ink4);margin-top:15px;padding-top:11px;
+  border-top:1px dashed var(--line);line-height:1.75}
+.ml b{color:var(--ink3);font-weight:600}
+
+/* ===== 操作条 ===== */
+.act{display:flex;gap:9px;margin:20px 0 12px;align-items:center;flex-wrap:wrap}
+.act .sp{margin-left:auto;font-size:11px;color:var(--ink3)}
+.act .qt{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+
+/* ===== 结果 ===== */
+.res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:32px 26px;margin-top:24px;text-align:center;box-shadow:var(--shadow);display:none}
+.res.on{display:block}
+.ring{width:132px;height:132px;margin:0 auto 16px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;
+  font-weight:700;font-variant-numeric:tabular-nums}
+.ring .num small{font-size:10.5px;color:var(--ink3);font-weight:500;display:block;text-align:center;margin-top:-3px}
+.res h2{font-size:20px;margin-bottom:5px}
+.res .dsc{font-size:13px;color:var(--ink2);margin-bottom:20px}
+.rs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.rsd{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.rsd .n{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.rsd .l{font-size:10.5px;color:var(--ink3)}
+
+/* ===== 列表 ===== */
+.lrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:13px 15px;text-align:left;width:100%;transition:.13s;margin-bottom:8px}
+.lrow:hover{border-color:var(--green);background:#fefdf8}
+.lrow .lm{flex:1;min-width:0}
+.lrow .lt{font-size:13.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .ls{font-size:10.5px;color:var(--ink3);display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lc{font-size:11px;color:var(--ink3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pb2{width:56px;height:3px;background:#efe8d9;border-radius:2px;overflow:hidden;flex:0 0 56px}
+.pb2 i{display:block;height:100%;background:var(--gold)}
+.fgrid{display:grid;gap:7px;margin:14px 0 16px;padding:13px 15px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px}
+.frow{display:flex;align-items:center;gap:11px}
+.flab{flex:0 0 34px;font-size:11px;font-weight:700;color:var(--ink4);letter-spacing:.06em;line-height:1.45}
+.fwrap{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:9px;flex:1;min-width:0}
+.fand{font-size:12px;color:var(--ink3);font-weight:700;justify-self:center}
+.fwrap .filters{display:flex;gap:5px;flex-wrap:wrap;margin:0;align-content:center}
+.frow .filters{margin:0;display:flex;gap:5px;flex-wrap:wrap}
+.filters .fc{font-size:11.5px;padding:5px 11px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.fc{padding:7px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--card);
+  font-size:12.5px;color:var(--ink2);transition:.13s}
+.fc:hover{border-color:var(--ink3)}
+.fc.on{background:var(--green);border-color:var(--green);color:#fff}
+.empty{text-align:center;padding:66px 20px;color:var(--ink3)}
+.empty .ei{font-size:30px;opacity:.3;margin-bottom:10px}
+.empty h3{font-size:15px;color:var(--ink2);margin-bottom:5px}
+.empty p{font-size:12.5px;margin:0 0 16px}
+.wrow{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px;
+  margin-bottom:8px;text-align:left;width:100%}
+.wrow:hover{border-color:var(--line2)}
+.wrow .ws{font-size:12.8px;line-height:1.68;margin-bottom:7px;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wrow .wm{font-size:10.5px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap}
+.wrow .wm b{color:var(--green)}
+.wrow .wm s{color:var(--red);text-decoration:none}
+
+/* ===== 技巧 ===== */
+.tnav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 22px;padding:9px 0;
+  position:sticky;top:53px;background:rgba(244,241,232,.96);backdrop-filter:blur(12px);z-index:40}
+.tnav a{padding:6px 13px;border-radius:99px;border:1px solid var(--line2);font-size:11.5px;
+  color:var(--ink2);background:var(--card);transition:.13s;cursor:pointer}
+.tnav a:hover{border-color:var(--green);color:var(--green)}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 28px;margin-bottom:15px;scroll-margin-top:130px}
+.tc .th{display:flex;align-items:baseline;gap:9px;margin-bottom:3px;flex-wrap:wrap}
+.tc h3{font-size:20px;font-family:var(--serif);letter-spacing:.01em}
+.tc .tsub{font-size:12px;color:var(--ink3);margin-bottom:18px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:13px;align-items:flex-start}
+.step .sbn{flex:0 0 25px;height:25px;border-radius:7px;background:var(--gold-soft);color:#8a6a1e;
+  display:grid;place-items:center;font-size:11.5px;font-weight:700;margin-top:2px}
+.step .sc b{display:block;font-size:13.8px;font-weight:700;margin-bottom:2px}
+.step .sc p{margin:0;font-size:13px;color:var(--ink2);line-height:1.82}
+.tbl{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:4px}
+.tbl th{background:#f1ecdd;font-weight:600;text-align:left;padding:9px 11px;
+  border:1px solid var(--line2);font-size:11.5px;color:var(--ink2)}
+.tbl td{padding:8px 11px;border:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.68}
+.tbl tr:nth-child(even) td{background:#fcf9ef}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.pair b{display:block;font-size:12.8px;color:var(--ink);margin-bottom:3px}
+.pair p{margin:0;font-size:12.2px;color:var(--ink2);line-height:1.72}
+.hl{background:linear-gradient(transparent 62%,#f4e5bb 62%);font-weight:600;color:var(--ink)}
+.bookline{display:none}
+@media(max-width:620px){
+  .bookline{display:flex;align-items:center;gap:12px;margin-top:40px;padding:13px 15px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .bookline img{width:52px;height:69px;object-fit:cover;border-radius:3px;flex:0 0 52px;
+    box-shadow:0 1px 4px rgba(60,50,35,.2)}
+  .bookline div{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .bookline b{font-size:12px;font-weight:700}
+  .bookline span{font-size:10px;color:var(--ink3);line-height:1.5}
+}
+footer{margin-top:58px;padding-top:22px;border-top:1px solid var(--line);font-size:11px;
+  color:var(--ink4);line-height:1.95}
+footer b{color:var(--ink2)}
+
+/* ===== 平板 ===== */
+@media(max-width:900px){
+  .wrap{padding:0 20px 84px}
+  .tbin{padding:10px 20px}
+  .hero{grid-template-columns:minmax(0,1fr) 210px;gap:30px;padding:38px 0 22px}
+  .hero h1{font-size:42px}
+  .g4{grid-template-columns:repeat(3,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+}
+/* ===== 手机 ===== */
+@media(max-width:620px){
+  :root{--fs-stem:16px}
+  /* 手机：标题独占左侧，封面竖排贴右侧空位 */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;
+    align-items:start;padding:24px 0 16px}
+  .hero-main{display:contents}
+  .hero .tags{grid-column:1;grid-row:1;margin-bottom:0;flex-wrap:wrap;gap:5px;row-gap:4px}
+  .hero h1{grid-column:1;grid-row:2;font-size:23px;line-height:1.42;letter-spacing:.01em;
+    max-width:none;margin:12px 0 0}
+  .hero .sub{grid-column:1;grid-row:3;font-size:12.5px;line-height:1.8;margin:12px 0 0}
+  .hero .cta{grid-column:1;grid-row:4;margin:14px 0 0}
+  .hero .stats{grid-column:1/-1;grid-row:5;margin-top:16px}
+  .hero .cw{grid-column:2;grid-row:1/3;align-self:start;margin:2px 0 0;width:100%;
+    background:none;border:none;padding:0;display:block}
+  .hero .cw img{width:100%;border-radius:4px;
+    box-shadow:0 2px 5px rgba(60,50,35,.14),0 12px 24px -12px rgba(60,50,35,.35)}
+  .hero .cap{margin-top:7px;text-align:center}
+  .hero .cap b{font-size:9.5px;line-height:1.4}
+  .hero .cap span{font-size:8.5px;line-height:1.35}
+  .hero .tags .tg{font-size:10px;padding:3px 8px}
+  .hero .tags .tg.out{white-space:normal;line-height:1.4}
+  .hero .cap{margin-top:7px;text-align:center}
+  .hero .cap b{font-size:9px;line-height:1.45}
+  .hero .cap span{font-size:8px;line-height:1.4}
+  .wrap{padding:0 15px 76px}
+  .tbin{padding:9px 15px;gap:9px}
+  .brand span{display:none}
+  .brand b{font-size:13.5px}
+  .nv{padding:6px 10px;font-size:12.5px}
+  .navs .nv:not(.on){display:none}
+  .hud{display:none}
+  .hero{padding:28px 0 16px}
+  .hero h1{font-size:32px;line-height:1.3}
+  .hero .sub{font-size:13.5px}
+  .btn{padding:10px 16px;font-size:13px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .modes{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:1fr}
+  .pairs{grid-template-columns:1fr}
+  .qcard{padding:17px 15px 15px}
+  .ph{top:49px}
+  .res .rs{grid-template-columns:repeat(2,1fr)}
+  .sec{margin-top:38px}
+  .sh h2{font-size:19px}
+  .sec .ssub{margin-left:0}
+  .pr{padding-left:12px}
+  .rk .t{min-width:0;flex:1}
+  .rk .bar{display:none}
+  .tc{padding:20px 16px}
+  .fgrid{padding:11px 12px;gap:8px}
+  .frow{flex-direction:column;align-items:flex-start;gap:5px}
+  .flab{flex:none}
+  .fand{display:none}
+  .filters .fc{font-size:11px;padding:4px 9px}
+}
+@media(max-width:380px){
+  .hero{grid-template-columns:minmax(0,1fr) 78px;gap:11px}
+  .hero h1{font-size:27px}
+}
+@media print{.topbar,.navs,.act,.filters,.tnav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tbin">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 016 3.5h5v17H6a2 2 0 00-2 2v-17z"/><path d="M20 5.5a2 2 0 00-2-2h-5v17h5a2 2 0 012 2v-17z"/></svg></div>
+    <div class="brand"><b>七上历史 · 选择题题库<em class="city">深圳</em></b><span>深圳真题 · 部编版 · 全册 20 课</span></div>
+    <div class="navs">
+      <button class="nv on" id="nv-home" onclick="go('home')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>首页</button>
+      <button class="nv" id="nv-points" onclick="startPointList()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h11M4 10h11M4 15h7"/><path d="M18 4v9l-3-2-3 2V4"/></svg>按课时</button>
+      <button class="nv" id="nv-tips" onclick="go('tips')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L5 8.9l5.6-.7z"/></svg>满分技巧</button>
+      <div class="hud"><span>已练 <b id="hudDone">0</b></span><span>正确率 <b id="hudAcc">–</b></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ 首页 ============ -->
+<div class="page on" id="page-home">
+  <div class="hero">
+    <div class="hero-main">
+      <div class="tags">
+        <span class="tg red" id="heroTag">期末冲刺</span>
+        <span class="tg out">深圳 22 所名校 · 8 区统考 · 广东 11 市</span>
+      </div>
+      <h1><span class="ln">一题一屏 · 提交即判</span><span class="ln">分<span class="cm">，</span>七上历史<em>全考点</em></span><span class="ln">练起来</span></h1>
+      <p class="sub">覆盖 2020—2027 学年深圳各区及名校联考真题的选择题：按单元、课时、考点逐题练习，即时对错反馈、完整解析、错题自动收录。</p>
+      <div class="cta">
+        <button class="btn pri" onclick="startRandom(50)">开始随机练习 →</button>
+        <button class="btn gho" onclick="startPointList()">按课时练习</button>
+        <button class="btn gho" onclick="go('tips')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L5 8.9l5.6-.7z"/></svg>满分技巧</button>
+      </div>
+      <div class="stats">
+        <div class="st"><div class="n" id="stQ">0</div><div class="l">道选择题</div></div>
+        <div class="st"><div class="n" id="stP">0</div><div class="l">套真题</div></div>
+        <div class="st"><div class="n" id="stPt">0</div><div class="l">个考点</div></div>
+        <div class="st"><div class="n" id="stS">0<small>所</small></div><div class="l">名校校卷</div></div>
+      </div>
+    </div>
+    <div class="cw">
+      <img src="images/pep_cover_7a.jpg" srcset="images/pep_cover_7a.jpg 248w, images/pep_cover_2x.jpg 496w, images/pep_cover_3x.jpg 744w" sizes="(max-width:620px) 42px, 240px" alt="部编版《中国历史》七年级上册封面">
+      <div class="cap"><b>部编版《中国历史》七年级上册</b><span>2024 年秋新教材 · 封面文物何尊</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">01</span><h2>选一种方式，开始练</h2><span class="rt">八个入口</span></div>
+    <p class="ssub">从课时专项、整卷模拟到全量刷题，覆盖不同复习场景。</p>
+    <div class="modes">
+      <button class="mode" onclick="startPointList()">
+        <span class="ser">01</span><span class="idx">专项突破</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M4 5h11M4 10h11M4 15h7"/><path d="M18 4v9l-3-2-3 2V4"/></svg>按课时练习</h3>
+        <p>单元 → 课时 → 考点逐课过关，哪一课没吃透就点哪一课。</p>
+        <div class="mt"><i id="m1l">0 课</i><i id="m1p">0 考点</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="startRandom(50)">
+        <span class="ser">02</span><span class="idx">快速自测</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M3 7h3l3 4H3zM12 7h3v4h-3zM3 13h3v4H3zM12 13h3v4h-3z"/></svg>随机练习</h3>
+        <p>全库随机抽 50 题，限时自测，交卷看整体水平。</p>
+        <div class="mt"><i id="m2q">0 题</i><i>每组 50 题</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="startHot()">
+        <span class="ser">03</span><span class="idx">考前冲刺</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M9 3v11M6 6l3-3 3 3"/><path d="M4 17c0-4 2-7 5-7s5 3 5 7"/></svg>高频冲刺</h3>
+        <p>只练考得最多的 10 个考点，把必考内容先拿稳。</p>
+        <div class="mt"><i>TOP 10 考点</i><i>约 200 题</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="openPaperList()">
+        <span class="ser">04</span><span class="idx">整卷模拟</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M6 3h9l3 3v11a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>整卷真题</h3>
+        <p>按某校某年那一张卷子完整做一遍，还原考场节奏。</p>
+        <div class="mt"><i id="m4p">0 套</i><i>按年份时段筛选</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="openSchoolList()">
+        <span class="ser">05</span><span class="idx">名校加持</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-5"/></svg>名校真题</h3>
+        <p>只看深圳名校校卷：实验、深中、高级、宝中、百合外国语……</p>
+        <div class="mt"><i id="m5s">0 所</i><i>含 8 区统考</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="openCityList()">
+        <span class="ser">06</span><span class="idx">横向参照</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2 2.5 2 13 0 16M12 4c-2 2.5-2 13 0 16"/></svg>外地真题<span class="nt">NEW</span></h3>
+        <p>东莞、广州、汕头、茂名等 11 个地市的中段卷，对照深圳卷的问法差异。</p>
+        <div class="mt"><i id="m5c">0 市</i><i id="m5cq">0 题</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="startAll()">
+        <span class="ser">07</span><span class="idx">系统复习</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 15l3 3-3 3"/></svg>全库顺序刷题</h3>
+        <p>按第 1 课 → 第 20 课时序一路刷到底，一题不落。</p>
+        <div class="mt"><i id="m7q">0 题</i><i>可中断续做</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+      <button class="mode" onclick="openWrongPage()">
+        <span class="ser">08</span><span class="idx">反复巩固</span>
+        <h3><svg class="ic lg" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4V5z"/><path d="M9 9h.01M15 9h.01"/><path d="M12 13c-.8-.6-1.6-.6-2.2 0"/></svg>错题重练</h3>
+        <p>只练做错过的题，答对一次才移出，反复巩固薄弱点。</p>
+        <div class="mt"><i id="m6w">0 题</i><i>答对即移出</i></div>
+        <span class="go">开始练习 →</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">02</span><h2>名校真题精选</h2><span class="rt" onclick="openSchoolList()">查看全部 →</span></div>
+    <p class="ssub">深圳各校校卷与区统考，按题量排序。</p>
+    <div class="g4" id="schoolGrid"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">03</span><h2>按单元逐课过关</h2><span class="rt" onclick="startPointList()">全部课时 →</span></div>
+    <p class="ssub">点单元展开课时，每个课时下列出该课考点，点考点直接练。</p>
+    <div id="unitList"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">04</span><h2>高频考点 TOP 10</h2><span class="rt">按考查题数</span></div>
+    <p class="ssub">出现越多，越是必考。点考点直接进入专项。</p>
+    <div class="ranks" id="rankList"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><span class="sn">05</span><h2>选择题满分技巧</h2><span class="rt" onclick="go('tips')">完整方法 →</span></div>
+    <p class="ssub">审题三步、八大题型打法、排除法、时间线速记、易错陷阱速查。</p>
+    <div class="g2" id="tipPreview"></div>
+  </div>
+
+  <div class="bookline">
+    <img src="images/pep_cover_7a.jpg" srcset="images/pep_cover_7a.jpg 248w, images/pep_cover_2x.jpg 496w, images/pep_cover_3x.jpg 744w" sizes="(max-width:620px) 42px, 240px" alt="部编版《中国历史》七年级上册封面">
+    <div>
+      <b>部编版《中国历史》七年级上册</b>
+      <span>2024 年秋新教材 · 封面文物何尊（宝鸡青铜器博物院藏）</span>
+    </div>
+  </div>
+  <footer>
+    <b>数据来源</b>：用户本地真题集（2020—2027 学年）。含深圳 22 所名校校卷、8 个区统考及市统考卷，另收广东 11 个地市（东莞、广州、汕头、茂名、潮州、江门、湛江、汕尾、河源、阳江、肇庆）七上卷，共 <span id="ftQ">0</span> 道选择题。<br>
+    <b>说明</b>：题干、选项、答案、解析均取自原卷解析版，未改写。讲解区按原解析拆分到各个选项；原卷未单独说明的选项如实标注，不替代原卷解析。<br>
+    <b>封面</b>：部编版《中国历史》七年级上册（2024 年秋启用），封面文物为宝鸡青铜器博物院藏何尊。<br>
+    <b>使用</b>：练习进度、错题、用时与正确率保存在本机浏览器，离线可用；清除浏览器数据会重置。
+  </footer>
+</div>
+
+<!-- ============ 按课时 ============ -->
+<div class="page" id="page-points">
+  <button class="back" onclick="goBack()">返回上一层</button>
+  <div class="sec" style="margin-top:4px">
+    <div class="sh"><span class="sn">01</span><h2>按课时练习</h2><span class="rt" id="ptTotal"></span></div>
+    <p class="ssub">全部 20 课按单元分组，展开后可见课时与考点题量。</p>
+    <div class="filters" id="unitFilter"></div>
+    <div id="pointList"></div>
+  </div>
+</div>
+
+<!-- ============ 名校 ============ -->
+<div class="page" id="page-schools">
+  <button class="back" onclick="goBack()">返回上一层</button>
+  <div class="sec" style="margin-top:4px">
+    <div class="sh"><span class="sn">01</span><h2>名校真题</h2><span class="rt" id="schoolTotal"></span></div>
+    <p class="ssub">点校名进入该校全部选择题，按课时先后排列。</p>
+    <div class="g3" id="schoolAll"></div>
+  </div>
+  <div class="sec">
+    <div class="sh"><span class="sn">02</span><h2>各区统考卷</h2><span class="rt">按区归集</span></div>
+    <div class="g3" id="districtAll"></div>
+  </div>
+  <div class="sec">
+    <div class="sh"><span class="sn">03</span><h2>全市统考卷</h2><span class="rt">深圳市级命题</span></div>
+    <div class="g3" id="cityAll"></div>
+  </div>
+</div>
+
+<!-- ============ 外地 ============ -->
+<div class="page" id="page-cities">
+  <button class="back" onclick="goBack()">返回上一层</button>
+  <div class="sec" style="margin-top:4px">
+    <div class="sh"><span class="sn">01</span><h2>外地真题</h2><span class="rt" id="cityTotal"></span></div>
+    <p class="ssub">同一个考点，看不同地市怎么问。用于对照命题差异与迁移练习。</p>
+    <div class="g3" id="cityList"></div>
+  </div>
+</div>
+
+<!-- ============ 整卷 ============ -->
+<div class="page" id="page-papers">
+  <button class="back" onclick="goBack()">返回上一层</button>
+  <div class="sec" style="margin-top:4px">
+    <div class="sh"><span class="sn">01</span><h2>整卷真题</h2><span class="rt" id="paperTotal"></span></div>
+    <p class="ssub">每套卷按原卷题序保留，可直接完整做一遍。计时器会记录你的总用时。</p>
+    <div class="fgrid">
+      <div class="frow"><span class="flab">地区</span><div class="filters" id="regionFilter"></div></div>
+      <div class="frow"><span class="flab">时段</span><div class="filters" id="paperFilter"></div></div>
+      <div class="frow"><span class="flab">学年<br>范围</span><div class="fwrap"><div class="filters" id="yearFilter"></div><div class="fand">＋</div><div class="filters" id="scopeFilter"></div></div></div>
+    </div>
+    <div id="paperList"></div>
+  </div>
+</div>
+
+<!-- ============ 练习 ============ -->
+<div class="page" id="page-quiz">
+  <button class="back" id="quizBack" onclick="quitQuiz()">返回上一层</button>
+  <div class="ph">
+    <div class="phrow">
+      <div style="min-width:0">
+        <div class="pt" id="qzTitle">练习</div>
+        <div class="ps" id="qzSub"></div>
+      </div>
+      <div class="timer" id="timerBox" onclick="toggleTimer()" title="点击暂停/继续">
+        <div>
+          <div class="ti" id="timerText">00:00</div>
+          <div class="tl" id="timerLabel">用时</div>
+        </div>
+      </div>
+      <div class="qprog" id="qzProg">0 / 0</div>
+    </div>
+    <div class="pb"><i id="qzBar" style="width:0"></i></div>
+  </div>
+  <div id="qzContent"></div>
+  <div class="res" id="qzResult"></div>
+</div>
+
+<!-- ============ 错题 ============ -->
+<div class="page" id="page-wrong">
+  <button class="back" onclick="goBack()">返回上一层</button>
+  <div class="sec" style="margin-top:4px">
+    <div class="sh"><span class="sn">01</span><h2>错题本</h2><span class="rt" id="wrongCount"></span></div>
+    <p class="ssub">做错自动收录，答对一次即移出。</p>
+    <div id="wrongList"></div>
+  </div>
+</div>
+
+<!-- ============ 技巧 ============ -->
+<div class="page" id="page-tips">
+  <button class="back" onclick="goBack()">返回上一层</button>
+  <div class="sec" style="margin-top:4px">
+    <div class="sh"><span class="sn">01</span><h2>选择题满分技巧</h2><span class="rt" id="tipTotal"></span></div>
+    <p class="ssub">基于本库 2420 道真题归纳。考前把这一页过一遍，比多刷 100 题管用。</p>
+    <div class="tnav" id="tipNav"></div>
+    <div id="tipsAll"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* ================= 数据与状态 ================= */
+let Q=[],BY_ID={},POINTS={},PAPERS={},SCHOOLS={},CITIES={},LESSONS={},UNITS={};
+const LS={get(k,d){try{const v=localStorage.getItem('sz7h_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+          set(k,v){try{localStorage.setItem('sz7h_'+k,JSON.stringify(v))}catch(e){}}};
+let HISTORY=['home'];
+const $=id=>document.getElementById(id);
+const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const UN=['','第一单元 史前时期','第二单元 夏商周时期','第三单元 秦汉时期','第四单元 三国两晋南北朝'];
+const UND=['','中国境内早期人类与文明的起源（1—3课）','早期国家与社会变革（4—8课）','统一多民族国家的建立和巩固（9—15课）','政权分立与民族交融（16—20课）'];
+
+/* ================= 导航 ================= */
+function go(p,record){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+  const el=$('page-'+p); if(el)el.classList.add('on');
+  if(record!==false && HISTORY[HISTORY.length-1]!==p) HISTORY.push(p);
+  ['home','points','tips'].forEach(k=>{const n=$('nv-'+k); if(n)n.classList.toggle('on',k===p);});
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function goBack(){
+  if(HISTORY.length>1)HISTORY.pop();
+  const prev=HISTORY[HISTORY.length-1]||'home';
+  if(!HISTORY.length)HISTORY=['home'];
+  go(prev,false);
+}
+
+/* ================= 计时器 ================= */
+const TIMER={on:false,paused:false,t0:0,acc:0,tick:null,perQ:[],qStart:0};
+function fmt(ms){
+  const s=Math.floor(ms/1000);
+  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+  return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+}
+function timerStart(){
+  TIMER.on=true;TIMER.paused=false;TIMER.t0=Date.now();TIMER.acc=0;TIMER.perQ=[];TIMER.qStart=Date.now();
+  $('timerBox').classList.remove('pause');
+  $('timerLabel').textContent='用时';
+  clearInterval(TIMER.tick);
+  TIMER.tick=setInterval(()=>{
+    if(!TIMER.paused)$('timerText').textContent=fmt(TIMER.acc+(Date.now()-TIMER.t0));
+  },250);
+  $('timerText').textContent='00:00';
+}
+function timerStop(){
+  clearInterval(TIMER.tick);TIMER.tick=null;
+  const total=TIMER.acc+(TIMER.paused?0:(Date.now()-TIMER.t0));
+  TIMER.on=false;
+  return total;
+}
+function timerPause(){
+  if(!TIMER.on)return;
+  if(!TIMER.paused){TIMER.acc+=Date.now()-TIMER.t0;TIMER.paused=true;
+    $('timerBox').classList.add('pause');$('timerLabel').textContent='已暂停';}
+  else{TIMER.t0=Date.now();TIMER.paused=false;
+    $('timerBox').classList.remove('pause');$('timerLabel').textContent='用时';}
+}
+function toggleTimer(){timerPause();}
+function timerMarkQ(){
+  const now=Date.now();
+  if(TIMER.on&&!TIMER.paused&&TIMER.qStart)TIMER.perQ.push(now-TIMER.qStart);
+  TIMER.qStart=now;
+}
+
+/* ================= 初始化 ================= */
+function init(){
+  Q=window.QDATA||[];
+  Q.forEach(q=>{
+    BY_ID[q.id]=q;
+    (POINTS[q.point]=POINTS[q.point]||{name:q.point,lesson:q.lesson,unit:q.unit,ids:[],papers:new Set()}).ids.push(q.id);
+    POINTS[q.point].papers.add(q.paper);
+    (PAPERS[q.paper]=PAPERS[q.paper]||{name:q.paper,year:q.year,stage:q.stage,school:q.school,city:q.city,ids:[]}).ids.push(q.id);
+    if(q.school)SCHOOLS[q.school]=(SCHOOLS[q.school]||0)+1;
+    if(q.city&&q.city!=='深圳')CITIES[q.city]=(CITIES[q.city]||0)+1;
+    (LESSONS[q.lesson]=LESSONS[q.lesson]||{n:q.lesson,name:q.lessonName,unit:q.unit,ids:[],points:new Set()});
+    LESSONS[q.lesson].ids.push(q.id);LESSONS[q.lesson].points.add(q.point);
+    (UNITS[q.unit]=UNITS[q.unit]||{n:q.unit,ids:[]}).ids.push(q.id);
+  });
+  const nS=Object.keys(SCHOOLS).filter(s=>!s.includes('统考')).length;
+  const nL=Object.keys(LESSONS).filter(k=>k>0).length;
+  $('stQ').textContent=Q.length;$('stP').textContent=Object.keys(PAPERS).length;
+  $('stPt').textContent=Object.keys(POINTS).length;$('stS').innerHTML=nS+'<small>所</small>';
+  $('ftQ').textContent=Q.length;
+  $('m1l').textContent=nL+' 课';$('m1p').textContent=Object.keys(POINTS).length+' 考点';
+  $('m2q').textContent=Q.length+' 题';$('m4p').textContent=Object.keys(PAPERS).length+' 套';
+  $('m5s').textContent=nS+' 所';$('m7q').textContent=Q.length+' 题';
+  $('m5c').textContent=Object.keys(CITIES).length+' 市';
+  $('m5cq').textContent=Q.filter(q=>q.city&&q.city!=='深圳').length+' 题';
+  renderSchoolGrid();renderUnits();renderRanks();renderTipPreview();renderTips();refreshHud();
+}
+function refreshHud(){
+  const d=LS.get('done',0),r=LS.get('right',0);
+  $('hudDone').textContent=d;$('hudAcc').textContent=d?Math.round(r/d*100)+'%':'–';
+  const c=Object.keys(LS.get('wrong',{})).length;
+  if($('m6w'))$('m6w').textContent=c+' 题';
+  if($('wrongCount'))$('wrongCount').textContent=c+' 道';
+}
+
+/* ================= 首页渲染 ================= */
+function renderSchoolGrid(){
+  const F=['深圳实验学校','宝安中学','深圳高级中学','南山第二外国语','南山外国语','福田外国语','百合外国语','龙岗华附','新安中学','石岩公学','海湾中学','太子湾学校'];
+  const all=Object.keys(SCHOOLS).filter(s=>!s.includes('统考'));
+  const list=F.filter(s=>all.includes(s)).slice(0,12);
+  all.sort((a,b)=>SCHOOLS[b]-SCHOOLS[a]).forEach(s=>{if(list.length<12&&!list.includes(s))list.push(s)});
+  $('schoolGrid').innerHTML=list.map(s=>{
+    const ps=Object.values(PAPERS).filter(p=>p.school===s).length;
+    return '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题 · '+ps+' 套</span></button>';
+  }).join('');
+}
+function renderUnits(){
+  let h='';
+  for(let u=1;u<=4;u++){
+    const ls=Object.values(LESSONS).filter(l=>l.unit===u&&l.n>0).sort((a,b)=>a.n-b.n);
+    if(!ls.length)continue;
+    const t=ls.reduce((a,b)=>a+b.ids.length,0);
+    h+='<div class="ub" data-u="'+u+'"><button class="uh" onclick="toggleUnit(this)">'+
+      '<span class="un u'+u+'">0'+u+'</span><span class="ui"><b>'+UN[u]+'</b><span>'+UND[u]+'</span></span>'+
+      '<span class="uc"><b>'+t+'</b>'+ls.length+' 课</span><span class="expbtn"><span class="etxt">展开课时</span><span class="car"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span></button><div class="ls">';
+    ls.forEach(l=>{
+      h+='<button class="lr" onclick="startLesson('+l.n+')"><span class="ln">第 '+l.n+' 课</span>'+
+        '<span class="lt">'+esc(l.name)+'</span><span class="lc">'+l.ids.length+' 题</span></button>';
+      const pts=[...l.points].map(p=>({n:p,c:POINTS[p].ids.length})).sort((a,b)=>b.c-a.c);
+      h+='<div class="pr">'+pts.map(p=>'<button class="pc" onclick="event.stopPropagation();startPoint(\''+esc(p.n)+'\')">'+esc(p.n)+' '+p.c+'</button>').join('')+'</div>';
+    });
+    h+='</div></div>';
+  }
+  $('unitList').innerHTML=h;
+  const f=$('unitList').querySelector('.ub');if(f)f.classList.add('open');
+}
+function toggleUnit(b){b.parentElement.classList.toggle('open');}
+function renderRanks(){
+  const arr=Object.values(POINTS).map(p=>({name:p.name,lesson:p.lesson,n:p.ids.length,ps:p.papers.size}))
+    .sort((a,b)=>b.n-a.n).slice(0,10);
+  const mx=arr[0]?arr[0].n:1;
+  $('rankList').innerHTML=arr.map((p,i)=>
+    '<button class="rk" onclick="startPoint(\''+esc(p.name)+'\')"><span class="r">'+(i+1)+'</span>'+
+    '<span class="t">'+esc(p.name)+'<s>第'+p.lesson+'课</s></span>'+
+    '<span class="bar"><i style="width:'+Math.round(p.n/mx*100)+'%"></i></span>'+
+    '<span class="c">'+p.n+' 题 · '+p.ps+' 套</span></button>').join('');
+}
+function renderTipPreview(){
+  const T=[['审题','黄金三步','看设问词定方向，圈限定词划边界，判题型套模板。'],
+           ['题型','八大打法','识记、因果、材料、表格、图片、比较、概念、组合。'],
+           ['排除','三板斧','绝对化先怀疑，张冠李戴划掉，时序错位秒杀。'],
+           ['易错','陷阱速查','打制／磨制、分封／郡县、甲骨／金文等 12 组高频互换。']];
+  $('tipPreview').innerHTML=T.map(t=>'<button class="tile" onclick="go(\'tips\')"><b>'+t[0]+' · '+t[1]+'</b><span>'+t[2]+'</span></button>').join('');
+}
+
+/* ================= 练习引擎 ================= */
+let QZ={list:[],i:0,answers:{},title:'',sub:'',from:'home',label:'返回上一层'};
+function startQuiz(ids,title,sub,from,label){
+  ids=(ids||[]).filter(id=>BY_ID[id]);
+  if(!ids.length){alert('这里暂时没有题目。');return;}
+  QZ={list:ids.map(id=>BY_ID[id]),i:0,answers:{},title:title,sub:sub,from:from||'home',label:label||'返回上一层'};
+  $('qzTitle').textContent=title;$('qzSub').textContent=sub;
+  $('qzResult').classList.remove('on');
+  $('quizBack').textContent=QZ.label;
+  go('quiz');timerStart();renderQ();
+}
+function renderQ(){
+  if(QZ.i>=QZ.list.length){showResult();return;}
+  const q=QZ.list[QZ.i],K=['A','B','C','D'];
+  $('qzProg').textContent=(QZ.i+1)+' / '+QZ.list.length;
+  $('qzBar').style.width=(QZ.i/QZ.list.length*100)+'%';
+  let h='<div class="qcard"><div class="qm">'+
+    '<span class="chip u'+q.unit+'">第'+q.lesson+'课 '+esc(q.lessonName)+'</span>'+
+    '<span class="chip">'+esc(q.point)+'</span>'+
+    '<span class="chip'+(q.level==='提高'?' hard':'')+'">'+q.level+'</span>'+
+    (q.qtype!=='文字材料'?'<span class="chip img">'+q.qtype+'</span>':'')+
+    '<span class="qid" onclick="copyQid(\''+q.qid+'\',this)" title="点击复制题号">'+
+      '<svg class="ic sm" viewBox="0 0 24 24"><path d="M9 4h9a1 1 0 011 1v9"/><path d="M6 8h9a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1V9a1 1 0 011-1z"/></svg>'+
+      esc(q.qid)+'</span>'+
+    '<span class="qn">'+(QZ.i+1)+'/'+QZ.list.length+'</span></div>';
+  h+='<div class="stem"><p>'+esc(q.stem)+'</p>';
+  (q.stemImg||[]).forEach(s=>h+='<img class="qimg" src="'+s+'" loading="lazy" alt="题目配图">');
+  (q.body||[]).forEach(b=>{if(b)h+='<p>'+esc(b)+'</p>'});
+  (q.tables||[]).forEach(t=>h+=t);
+  (q.bodyImg||[]).forEach(s=>h+='<img class="qimg" src="'+s+'" loading="lazy" alt="题目配图">');
+  h+='</div><div class="opts" id="optBox">';
+  q.opts.forEach((o,i)=>{
+    const im=(q.optImg||[])[i]||[];
+    if(!o&&!im.length)return;
+    h+='<button class="opt" data-k="'+K[i]+'" onclick="pick(\''+K[i]+'\')"><span class="k">'+K[i]+
+      '</span><span class="v">'+esc(o)+im.map(s=>'<img src="'+s+'" loading="lazy" alt="">').join('')+'</span></button>';
+  });
+  h+='</div><div class="exp" id="expBox"></div></div>'+
+    '<div class="act"><button class="btn gho sm" id="btnPrev" onclick="prevQ()">上一题</button>'+
+    '<button class="btn pri sm" id="btnNext" onclick="nextQ()">下一题 →</button>'+
+    '<span class="qt" id="qTime"></span><span class="sp" id="actHint">选一个选项，立即判分</span></div>';
+  $('qzContent').innerHTML=h;
+  if(QZ.answers[q.id])markAnswer(QZ.answers[q.id].pick,false);
+}
+function pick(k){
+  const q=QZ.list[QZ.i];
+  if(QZ.answers[q.id])return;
+  timerMarkQ();
+  const ok=(k===q.ans);
+  QZ.answers[q.id]={pick:k,right:ok};
+  LS.set('done',LS.get('done',0)+1);
+  if(ok)LS.set('right',LS.get('right',0)+1);
+  let w=LS.get('wrong',{}),wp=LS.get('wrongPick',{});
+  if(ok){if(w[q.id]){delete w[q.id];delete wp[q.id];LS.set('wrong',w);LS.set('wrongPick',wp);}}
+  else{w[q.id]=(w[q.id]||0)+1;wp[q.id]=k;LS.set('wrong',w);LS.set('wrongPick',wp);}
+  markAnswer(k,true);refreshHud();
+}
+function markAnswer(k,fresh){
+  const q=QZ.list[QZ.i],K=['A','B','C','D'];
+  document.querySelectorAll('#optBox .opt').forEach(el=>{
+    const kk=el.dataset.k;el.classList.add('locked');el.onclick=null;
+    if(kk===q.ans)el.classList.add('right');
+    else if(kk===k)el.classList.add('wrong');
+    else el.classList.add('dim');
+  });
+  const ok=(k===q.ans);
+  const box=$('expBox');box.classList.add('on');
+  let h='<div class="ansb'+(ok?'':' bad')+'"><span class="lb">正确答案</span>'+
+    '<span class="lt2">'+q.ans+'</span><span class="tx">'+esc((q.opts||[])[K.indexOf(q.ans)]||'')+'</span>';
+  if(!ok)h+='<span class="lb">你选了 '+k+'</span>';
+  h+='</div>';
+  if(q.explHead||q.expl)
+    h+='<div class="es"><span class="eh">解析</span><div class="eb">'+esc(q.explHead||q.expl)+'</div></div>';
+  if(q.explOpts&&q.explOpts.length){
+    h+='<div class="es"><span class="eh g">选项讲解</span>';
+    const m={};q.explOpts.forEach(o=>m[o.k]=o);
+    ['A','B','C','D'].forEach(l=>{
+      const o=m[l];
+      if(o)h+='<div class="ox '+(o.ok?'y':'n')+'"><span class="mk">'+(o.ok?'✓':'✕')+'</span><span class="tk"><b>'+l+'</b> · '+esc(o.text)+'</span></div>';
+      else h+='<div class="ox n na"><span class="mk">–</span><span class="tk"><b>'+l+'</b> · 原卷解析未单独说明此项</span></div>';
+    });
+    h+='</div>';
+  }
+  if(q.know)h+='<div class="es"><span class="eh b">知识点</span><div class="eb">'+esc(q.know)+'</div></div>';
+  if(q.err)h+='<div class="es"><span class="eh r">易错项</span><div class="errb">'+esc(q.err)+'</div></div>';
+  if(q.memo)h+='<div class="es"><span class="eh y">记忆要点</span><div class="memb">'+esc(q.memo)+'</div></div>';
+  if(q.tags&&q.tags.length)h+='<div class="es"><div class="tl">'+q.tags.map(t=>'<i>'+esc(t)+'</i>').join('')+'</div></div>';
+  h+='<div class="ml">题目编号：<b>'+esc(q.qid)+'</b> ｜ 课时：<b>第'+q.lesson+'课 '+esc(q.lessonName)+'</b> ｜ 考点：<b>'+esc(q.point)+'</b><br>'+
+     '来源：<b>'+esc(q.paper)+'</b> ｜ '+esc(q.year)+' · '+esc(q.stage)+' · 第'+q.num+'题</div>';
+  box.innerHTML=h;
+  $('btnPrev').disabled=(QZ.i===0);
+  $('btnNext').textContent=(QZ.i===QZ.list.length-1)?'查看结果 →':'下一题 →';
+  $('actHint').textContent=ok?'答对了，看逐项讲解':'答错了，看清每个选项为什么错';
+  const last=TIMER.perQ[TIMER.perQ.length-1];
+  if(last)$('qTime').textContent='本题用时 '+fmt(last);
+  $('qzBar').style.width=((QZ.i+1)/QZ.list.length*100)+'%';
+}
+function copyQid(id,el){
+  const done=()=>{const t=el.querySelector('span');if(el.dataset.t){return;}
+    el.dataset.t=1;const old=el.innerHTML;
+    el.innerHTML='<svg class="ic sm" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>已复制';
+    setTimeout(()=>{el.innerHTML=old;delete el.dataset.t;},1200);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(id).then(done).catch(()=>fallback());
+  }else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');ta.value=id;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();
+  }
+}
+function nextQ(){if(QZ.i<QZ.list.length-1){QZ.i++;renderQ();}else showResult();}
+function prevQ(){if(QZ.i>0){QZ.i--;renderQ();}}
+function showResult(){
+  const n=QZ.list.length,ans=QZ.answers;
+  const done=QZ.list.filter(q=>ans[q.id]).length;
+  const right=QZ.list.filter(q=>ans[q.id]&&ans[q.id].right).length;
+  const acc=n?Math.round(right/n*100):0;
+  const total=timerStop();
+  const avg=done?Math.round(total/done/1000):0;
+  let lv,dsc,col;
+  if(acc>=90){lv='很扎实';dsc='这个正确率可以开始整卷限时模拟了。';col='#35604a'}
+  else if(acc>=75){lv='良好';dsc='基础已稳，接下来专攻错题所在的那几个考点。';col='#35604a'}
+  else if(acc>=60){lv='及格线';dsc='有明显漏洞，回看解析里的排除理由，再练一遍同考点。';col='#a8842c'}
+  else{lv='待加强';dsc='先把按课时练习走一遍，把课本结论和真题说法对上。';col='#a93a26'}
+  /* 用时分布 */
+  const buckets=[0,0,0,0];const label=['≤30秒','30—60秒','1—2分钟','>2分钟'];
+  TIMER.perQ.forEach(ms=>{const s=ms/1000;buckets[s<=30?0:s<=60?1:s<=120?2:3]++;});
+  const C=2*Math.PI*56,dash=C*acc/100;
+  $('qzResult').classList.add('on');
+  $('qzResult').innerHTML=
+    '<div class="ring"><svg width="132" height="132"><circle cx="66" cy="66" r="56" fill="none" stroke="#e9e2d2" stroke-width="10"/>'+
+    '<circle cx="66" cy="66" r="56" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+dash+' '+C+'"/></svg>'+
+    '<div class="num">'+acc+'%<small>正确率</small></div></div>'+
+    '<h2>'+lv+'</h2><p class="dsc">'+dsc+'</p>'+
+    '<div class="rs"><div class="rsd"><div class="n">'+n+'</div><div class="l">总题数</div></div>'+
+    '<div class="rsd"><div class="n" style="color:var(--green)">'+right+'</div><div class="l">答对</div></div>'+
+    '<div class="rsd"><div class="n" style="color:var(--red)">'+(done-right)+'</div><div class="l">答错</div></div>'+
+    '<div class="rsd"><div class="n">'+fmt(total)+'</div><div class="l">总用时</div></div></div>'+
+    '<div style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:18px;text-align:left">'+
+    '<div style="font-size:11.5px;font-weight:700;color:var(--ink3);margin-bottom:7px">答题节奏 · 平均每题 '+avg+' 秒</div>'+
+    label.map((L,i)=>'<div style="display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--ink2);margin-bottom:3px">'+
+      '<span style="width:64px;flex:0 0 64px;color:var(--ink3)">'+L+'</span>'+
+      '<span style="flex:1;height:5px;background:#ece5d4;border-radius:3px;overflow:hidden"><i style="display:block;height:100%;width:'+
+      (done?Math.round(buckets[i]/done*100):0)+'%;background:var(--gold);border-radius:3px"></i></span>'+
+      '<span style="width:26px;text-align:right;font-variant-numeric:tabular-nums">'+buckets[i]+'</span></div>').join('')+
+    '<div style="font-size:10.5px;color:var(--ink4);margin-top:6px">深圳卷选择题平均约 40—50 秒一题，超过 2 分钟的要复盘是卡在材料读不懂还是知识点没记住。</div></div>'+
+    '<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">'+
+    '<button class="btn pri sm" onclick="retry()">再做一遍</button>'+
+    '<button class="btn gho sm" onclick="openWrongPage()">看错题本</button>'+
+    '<button class="btn gho sm" onclick="goBack()">返回上一层</button></div>';
+  $('qzContent').innerHTML='';
+  $('qzProg').textContent=n+' / '+n;$('qzBar').style.width='100%';
+  $('timerText').textContent=fmt(total);$('timerLabel').textContent='总用时';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function retry(){startQuiz(QZ.list.map(q=>q.id),QZ.title,QZ.sub,QZ.from,QZ.label);}
+function quitQuiz(){timerStop();goBack();}
+
+/* ================= 入口 ================= */
+function startRandom(n){
+  const ids=[...Q].sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
+  startQuiz(ids,'随机练习','从全库抽 '+ids.length+' 题自测','home','返回首页');
+}
+function startAll(){
+  const ids=[...Q].sort((a,b)=>a.lesson-b.lesson||(a.level===b.level?0:(a.level==='基础'?-1:1))).map(q=>q.id);
+  startQuiz(ids,'全库顺序刷题','第 1 课 → 第 20 课，共 '+ids.length+' 题','home','返回首页');
+}
+function startHot(){
+  const hot=Object.values(POINTS).sort((a,b)=>b.ids.length-a.ids.length).slice(0,10);
+  let ids=[];hot.forEach(p=>{ids=ids.concat([...p.ids].sort(()=>Math.random()-.5).slice(0,20))});
+  ids.sort((a,b)=>BY_ID[a].lesson-BY_ID[b].lesson);
+  startQuiz(ids,'高频冲刺','TOP 10 考点各抽 20 题，共 '+ids.length+' 题','home','返回首页');
+}
+function startPoint(name){
+  const p=POINTS[name];if(!p)return;
+  const ids=[...p.ids].sort((a,b)=>a-b);
+  const cur=HISTORY[HISTORY.length-1]||'home';
+  startQuiz(ids,name,'第'+p.lesson+'课 '+BY_ID[p.ids[0]].lessonName+' · '+ids.length+' 题',
+    cur,cur==='points'?'返回课时列表':(cur==='home'?'返回首页':'返回上一层'));
+}
+function startLesson(n){
+  const l=LESSONS[n];if(!l)return;
+  const ids=[...l.ids].sort((a,b)=>a-b);
+  const cur=HISTORY[HISTORY.length-1]||'home';
+  startQuiz(ids,'第 '+n+' 课 '+l.name,'该课全部 '+ids.length+' 题，按原卷顺序',
+    cur,cur==='points'?'返回课时列表':'返回首页');
+}
+function startSchool(s){
+  const ids=Q.filter(q=>q.school===s).sort((a,b)=>a.lesson-b.lesson).map(q=>q.id);
+  if(!ids.length){alert('该校暂无题目。');return;}
+  const ps=new Set(Q.filter(q=>q.school===s).map(q=>q.paper)).size;
+  const cur=HISTORY[HISTORY.length-1]||'home';
+  startQuiz(ids,s,s+' · '+ps+' 套 · '+ids.length+' 题，按课时排序',cur,cur==='schools'?'返回名校列表':'返回首页');
+}
+function startCity(c){
+  const ids=Q.filter(q=>q.city===c).sort((a,b)=>a.lesson-b.lesson).map(q=>q.id);
+  const ps=new Set(Q.filter(q=>q.city===c).map(q=>q.paper)).size;
+  startQuiz(ids,c+' 真题',c+' · '+ps+' 套 · '+ids.length+' 题，按课时排序','cities','返回地市列表');
+}
+function startPaper(name){
+  const p=PAPERS[name];if(!p)return;
+  const ids=[...p.ids].sort((a,b)=>BY_ID[a].num-BY_ID[b].num);
+  startQuiz(ids,p.name,(p.school||p.city||'')+' · '+p.year+' '+p.stage+' · '+ids.length+' 题','papers','返回整卷列表');
+}
+function startWrong(){
+  const w=LS.get('wrong',{});
+  const ids=Object.keys(w).filter(id=>BY_ID[id]).map(Number).sort((a,b)=>BY_ID[a].lesson-BY_ID[b].lesson);
+  if(!ids.length){openWrongPage();return;}
+  startQuiz(ids,'错题重练',ids.length+' 道错题（答对即移出）','wrong','返回错题本');
+}
+
+/* ================= 列表页 ================= */
+function startPointList(){
+  go('points');
+  $('unitFilter').innerHTML='<button class="fc on" onclick="filterUnits(0,this)">全部</button>'+
+    [1,2,3,4].filter(u=>UNITS[u]).map(u=>'<button class="fc" onclick="filterUnits('+u+',this)">第'+u+'单元</button>').join('');
+  $('ptTotal').textContent=Object.keys(LESSONS).filter(k=>k>0).length+' 课 · '+Object.keys(POINTS).length+' 考点';
+  renderPointList(0);
+}
+function filterUnits(u,el){
+  document.querySelectorAll('#unitFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');renderPointList(u);
+}
+function renderPointList(u){
+  let h='';
+  for(let ui=1;ui<=4;ui++){
+    if(u&&ui!==u)continue;
+    const ls=Object.values(LESSONS).filter(l=>l.unit===ui&&l.n>0).sort((a,b)=>a.n-b.n);
+    if(!ls.length)continue;
+    const t=ls.reduce((a,b)=>a+b.ids.length,0);
+    h+='<div class="ub'+(u?' open':'')+'" data-u="'+ui+'"><button class="uh" onclick="toggleUnit(this)">'+
+      '<span class="un u'+ui+'">0'+ui+'</span><span class="ui"><b>'+UN[ui]+'</b><span>'+UND[ui]+'</span></span>'+
+      '<span class="uc"><b>'+t+'</b>'+ls.length+' 课</span><span class="expbtn"><span class="etxt">展开课时</span><span class="car"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span></button><div class="ls">';
+    ls.forEach(l=>{
+      h+='<button class="lr" onclick="startLesson('+l.n+')"><span class="ln">第 '+l.n+' 课</span>'+
+        '<span class="lt">'+esc(l.name)+'</span><span class="lc">'+l.ids.length+' 题</span></button>';
+      const pts=[...l.points].map(p=>({n:p,c:POINTS[p].ids.length})).sort((a,b)=>b.c-a.c);
+      h+='<div class="pr">'+pts.map(p=>'<button class="pc" onclick="event.stopPropagation();startPoint(\''+esc(p.n)+'\')">'+esc(p.n)+' '+p.c+'</button>').join('')+'</div>';
+    });
+    h+='</div></div>';
+  }
+  $('pointList').innerHTML=h;
+  if(!u){const f=$('pointList').querySelector('.ub');if(f)f.classList.add('open');}
+}
+function openSchoolList(){
+  go('schools');
+  const all=Object.keys(SCHOOLS).filter(s=>!s.includes('统考')).sort((a,b)=>SCHOOLS[b]-SCHOOLS[a]);
+  $('schoolTotal').textContent=all.length+' 所 · '+Q.filter(q=>q.school&&!q.school.includes('统考')).length+' 题';
+  $('schoolAll').innerHTML=all.map(s=>{
+    const ps=Object.values(PAPERS).filter(p=>p.school===s).length;
+    return '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题 · '+ps+' 套</span></button>';
+  }).join('');
+  const ds=Object.keys(SCHOOLS).filter(s=>s.includes('统考')&&s!=='深圳市统考卷').sort((a,b)=>SCHOOLS[b]-SCHOOLS[a]);
+  $('districtAll').innerHTML=ds.map(s=>'<button class="tile dim" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题</span></button>').join('')||'<p style="color:var(--ink4);font-size:12px">暂无</p>';
+  const cs=Object.keys(SCHOOLS).filter(s=>s==='深圳市统考卷');
+  $('cityAll').innerHTML=cs.map(s=>'<button class="tile dim" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题</span></button>').join('')||'<p style="color:var(--ink4);font-size:12px">暂无</p>';
+}
+function openCityList(){
+  go('cities');
+  const list=Object.keys(CITIES).sort((a,b)=>CITIES[b]-CITIES[a]);
+  $('cityTotal').textContent=list.length+' 个地市 · '+Q.filter(q=>q.city&&q.city!=='深圳').length+' 题';
+  $('cityList').innerHTML=list.map(c=>{
+    const ps=new Set(Q.filter(q=>q.city===c).map(q=>q.paper)).size;
+    return '<button class="tile" onclick="startCity(\''+esc(c)+'\')"><b>'+esc(c)+'</b><span>'+CITIES[c]+' 题 · '+ps+' 套</span></button>';
+  }).join('');
+}
+let PFILTER={stage:'all',year:'all'};
+function openPaperList(){
+  go('papers');
+  const ps=Object.values(PAPERS).sort((a,b)=>(b.year+b.stage).localeCompare(a.year+a.stage));
+  $('paperTotal').textContent=ps.length+' 套';
+  window._p=ps;
+  PFILTER={stage:'all',year:'all',scope:'all',region:'sz'};
+  // 地区：默认深圳
+  $('regionFilter').innerHTML='<button class="fc on" onclick="filterRegion(\'sz\',this)">深圳卷</button>'+
+    '<button class="fc" onclick="filterRegion(\'out\',this)">外地卷</button>'+
+    '<button class="fc" onclick="filterRegion(\'all\',this)">全部</button>';
+  $('paperFilter').innerHTML='<button class="fc on" onclick="filterPapers(\'all\',this)">全部时段</button>'+
+    ['月考','期中','期末'].map(s=>'<button class="fc" onclick="filterPapers(\''+s+'\',this)">'+s+'</button>').join('');
+  // 学年：2026-2027 倒序
+  const years=[...new Set(ps.map(p=>p.year).filter(Boolean))].sort().reverse();
+  $('yearFilter').innerHTML='<button class="fc on" onclick="filterYears(\'all\',this)">全部学年</button>'+
+    years.map(y=>'<button class="fc" onclick="filterYears(\''+y+'\',this)">'+y+'</button>').join('');
+  // 考试范围
+  $('scopeFilter').innerHTML='<button class="fc on" onclick="filterScope(\'all\',this)">全部范围</button>'+
+    '<button class="fc" onclick="filterScope(\'m\',this)">月考 1—6课</button>'+
+    '<button class="fc" onclick="filterScope(\'mid\',this)">期中 1—10课</button>'+
+    '<button class="fc" onclick="filterScope(\'fin\',this)">期末 全册</button>';
+  applyPaperFilter();
+}
+function filterPapers(st,el){
+  document.querySelectorAll('#paperFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on'); PFILTER.stage=st; applyPaperFilter();
+}
+function filterYears(y,el){
+  document.querySelectorAll('#yearFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on'); PFILTER.year=y; applyPaperFilter();
+}
+function filterScope(sc,el){
+  document.querySelectorAll('#yearFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on'); PFILTER.scope=sc; applyPaperFilter();
+}
+function paperScope(p){
+  const ls=[...new Set(p.ids.map(id=>BY_ID[id].lesson).filter(l=>l>0))].sort((a,b)=>a-b);
+  if(!ls.length) return 'other';
+  const maxL=ls[ls.length-1], cnt=ls.length;
+  if(maxL<=7) return 'm';            // 月考范围（1—6/7课）
+  if(maxL<=12) return 'mid';         // 期中范围（到第10—12课）
+  return 'fin';                      // 期末/全册
+}
+function filterRegion(reg,el){
+  document.querySelectorAll('#regionFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on'); PFILTER.region=reg; applyPaperFilter();
+}
+function applyPaperFilter(){
+  let ps=window._p||[];
+  if(PFILTER.region==='sz')ps=ps.filter(p=>(p.city||'深圳')==='深圳');
+  else if(PFILTER.region==='out')ps=ps.filter(p=>p.city&&p.city!=='深圳');
+  if(PFILTER.stage!=='all')ps=ps.filter(p=>p.stage===PFILTER.stage);
+  if(PFILTER.year!=='all')ps=ps.filter(p=>p.year===PFILTER.year);
+  if(PFILTER.scope!=='all')ps=ps.filter(p=>paperScope(p)===PFILTER.scope);
+  renderPaperList(ps);
+  const n=ps.reduce((a,b)=>a+b.ids.length,0);
+  $('paperTotal').textContent=ps.length+' 套 · '+n+' 题';
+}
+function filterPapers(st,el){
+  document.querySelectorAll('#paperFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+  const ps=window._p||[];
+  renderPaperList(st==='all'?ps:ps.filter(p=>p.stage===st));
+}
+function renderPaperList(ps){
+  if(!ps.length){
+    $('paperList').innerHTML='<div class="empty" style="padding:40px 20px"><div class="ei">◎</div><h3>没有符合条件的卷子</h3><p>换一个时段或学年试试。</p></div>';
+    return;
+  }
+  $('paperList').innerHTML=ps.map(p=>
+    '<button class="lrow" onclick="startPaper(\''+esc(p.name).replace(/'/g,"\\'")+'\')">'+
+    '<span class="lm"><span class="lt">'+esc(p.school||p.city||'统考')+'</span>'+
+    '<span class="ls">'+esc(p.name)+'</span></span>'+
+    '<span class="lc">'+esc(p.year)+' '+esc(p.stage)+' · '+p.ids.length+' 题</span></button>').join('');
+}
+function openWrongPage(){
+  go('wrong');
+  const w=LS.get('wrong',{}),wp=LS.get('wrongPick',{});
+  const ids=Object.keys(w).filter(id=>BY_ID[id]).map(Number).sort((a,b)=>BY_ID[a].lesson-BY_ID[b].lesson);
+  $('wrongCount').textContent=ids.length+' 道';
+  if(!ids.length){
+    $('wrongList').innerHTML='<div class="empty"><div class="ei">◎</div><h3>错题本是空的</h3><p>做错自动收录，同一题答对一次即移出。</p><button class="btn pri sm" onclick="go(\'home\')">去练习</button></div>';
+    return;
+  }
+  $('wrongList').innerHTML='<div style="margin-bottom:12px"><button class="btn pri sm" onclick="startWrong()">开始重练这 '+ids.length+' 题 →</button></div>'+
+    ids.map(id=>{const q=BY_ID[id];
+      return '<button class="wrow" onclick="startQuiz(['+id+'],\'错题回看\',\'单题重做\',\'wrong\',\'返回错题本\')">'+
+        '<div class="ws">'+esc(q.stem)+'</div>'+
+        '<div class="wm"><span>第'+q.lesson+'课 '+esc(q.point)+'</span><span>你选 <s>'+(wp[id]||'—')+'</s></span>'+
+        '<span>正确 <b>'+q.ans+'</b></span><span>错 '+w[id]+' 次</span></div></button>';
+    }).join('');
+}
+
+/* ================= 技巧 ================= */
+const TIPS=[
+{id:'shen',tag:'审题',title:'审题黄金三步',sub:'选择题平均 40—50 秒一道，审题错一步，整题白写。',html:`<div class="steps">
+<div class="step"><span class="sbn">01</span><div class="sc"><b>先看设问词，锁定答题方向</b>
+<p>「正确的是／错误的是」逐项甄别；「根本原因／直接原因／主要原因」分因果层级；「实质／本质／内涵」透过现象看本质；「表明／反映／可以看出」答案必须在材料里有依据；「旨在／目的／意图」考主观动机；「共同点／不同点」考比较；「据此可知」要一步推断。</p></div></div>
+<div class="step"><span class="sbn">02</span><div class="sc"><b>再圈限定词，划清答案边界</b>
+<p><span class="hl">时间限定</span>：朝代、年份、世纪（如「秦朝」「公元前3世纪」「距今约5000年」）；<span class="hl">主体限定</span>：人物、制度、事件；<span class="hl">范围限定</span>：「据材料」答案只能在材料里，「结合所学」才可调用课本知识。限定词圈错，全题跑偏。</p></div></div>
+<div class="step"><span class="sbn">03</span><div class="sc"><b>最后判题型，套对应打法</b>
+<p>设问词决定了题型：识记、因果、材料解读、表格、图片、比较、概念、组合。先判断题型再动笔，比逐字读材料快得多。</p></div></div></div>`},
+{id:'tixing',tag:'模板',title:'八大题型打法',sub:'深圳卷高频设问，一题型一套打法。',html:`<div class="steps">
+<div class="step"><span class="sbn">1</span><div class="sc"><b>基础知识识记题</b><p>直问直答考「是什么」。错误项多为<b>张冠李戴</b>：朝代错配、人物错配、概念错配。如「北京人使用磨制石器」——把打制石器换成了磨制。</p></div></div>
+<div class="step"><span class="sbn">2</span><div class="sc"><b>因果分析题</b><p>根本原因找经济、制度、生产力根源；直接原因找导火索、近因；主要原因看影响最大的一项。七上「根本原因」高频答案：<span class="hl">生产力发展</span>、<span class="hl">封建制度确立</span>、<span class="hl">中央与地方矛盾</span>。</p></div></div>
+<div class="step"><span class="sbn">3</span><div class="sc"><b>材料解读题</b><p>「材料表明／反映／可以看出」：正确项必须是材料<b>直接说出或必然推出</b>的。材料没提到的选项一律排除——哪怕它史实完全正确。这类叫「史实正确但材料没体现」，是深圳卷最常见干扰手法。</p></div></div>
+<div class="step"><span class="sbn">4</span><div class="sc"><b>表格数据题</b><p>读表四步：看表名（考什么）→ 看表头项目（几行几列）→ 看数据变化趋势（升／降／波动）→ 看极值（最大最小）。结论必须从数据趋势推出，不能脑补。</p></div></div>
+<div class="step"><span class="sbn">5</span><div class="sc"><b>图片文物题</b><p>读图四步：认器物（名称）→ 定朝代（器型、出土地、地层）→ 看标注文字（图名、铭文）→ 对应史实。七上高频图：人面鱼纹彩陶盆、干栏式建筑、司母戊鼎、商鞅方升、秦半两。</p></div></div>
+<div class="step"><span class="sbn">6</span><div class="sc"><b>比较异同题</b><p>共同点：找时间、目的、性质、影响的交集；不同点：逐项比对抓关键差异。经典对比：分封制（血缘+功臣，诸侯自治）vs 郡县制（中央任免，直接管辖）。</p></div></div>
+<div class="step"><span class="sbn">7</span><div class="sc"><b>概念实质题</b><p>「实质／本质／内涵」：选制度性、阶级性、规律性的表述，不选表面现象。例：分封制的实质是<b>周天子对地方的统治方式</b>，而非「天子分土地给诸侯」这一现象描述。</p></div></div>
+<div class="step"><span class="sbn">8</span><div class="sc"><b>组合选择题（①②③④式）</b><p>先找一个<b>绝对错</b>的序号排除掉一半选项，再在剩余组合中比对。口诀：先排除，后比对。</p></div></div></div>`},
+{id:'paichu',tag:'排除',title:'排除法三板斧',sub:'不会做、拿不准时，靠这三招把错误项赶出去。',html:`<div class="steps">
+<div class="step"><span class="sbn">1</span><div class="sc"><b>绝对化表述，优先怀疑</b><p>「开始、标志、最早、唯一、彻底、完全、已经、所有、都」优先当错项怀疑，再用课本精确时间验证。少数「最早／开始」本身就是考点正解（如「有文字可考的历史从商朝开始」），遇到绝对词必须回归课本核实。</p></div></div>
+<div class="step"><span class="sbn">2</span><div class="sc"><b>张冠李戴，直接划掉</b><p>朝代错配（分封制始于西周不是秦）、人物错配（商鞅变法在秦国不在齐国）、概念错配（打制石器≠磨制石器；禅让制≠世袭制）。认准「主体＋朝代＋概念」三件套。</p></div></div>
+<div class="step"><span class="sbn">3</span><div class="sc"><b>时序错位，秒杀出局</b><p>选项里的事件若发生在题干时间之后（题干考春秋，选项拿秦朝的事当原因），直接排除。做题时顺手把题干时间画在草稿时间轴上。</p></div></div></div>`},
+{id:'shijian',tag:'时间',title:'时间定位速记',sub:'七上必背时间线，按「年代 → 事件 → 世纪」三栏记忆。',html:`<table class="tbl"><tr><th style="width:24%">年代</th><th>事件</th><th style="width:24%">世纪</th></tr>
+<tr><td>约前2070年</td><td>夏朝建立（我国历史上第一个王朝）</td><td>约公元前21世纪</td></tr>
+<tr><td>约前1600年</td><td>商汤灭夏，商朝建立</td><td>约公元前16世纪</td></tr>
+<tr><td>前1046年</td><td>武王伐纣，西周建立（分封制开始）</td><td>约公元前11世纪</td></tr>
+<tr><td>前770年</td><td>周平王东迁，春秋时期开始</td><td>公元前8世纪</td></tr>
+<tr><td>前356年</td><td>商鞅变法（战国·秦）</td><td>公元前4世纪</td></tr>
+<tr><td>前221年</td><td>秦统一六国，建立中央集权制度</td><td>公元前3世纪末</td></tr>
+<tr><td>前209年</td><td>陈胜、吴广起义（第一次大规模农民起义）</td><td>公元前3世纪末</td></tr>
+<tr><td>前202年</td><td>西汉建立（汉高祖刘邦）</td><td>公元前3世纪末</td></tr>
+<tr><td>25年</td><td>东汉建立（光武帝刘秀）</td><td>公元1世纪</td></tr>
+<tr><td>200年</td><td>官渡之战（曹操胜袁绍）</td><td>公元3世纪初</td></tr>
+<tr><td>208年</td><td>赤壁之战（孙刘联军胜曹操）</td><td>公元3世纪初</td></tr>
+<tr><td>220年</td><td>曹丕称帝建魏，东汉灭亡</td><td>公元3世纪初</td></tr>
+<tr><td>280年</td><td>西晋灭吴，统一全国</td><td>公元3世纪末</td></tr>
+<tr><td>316年</td><td>西晋灭亡</td><td>公元4世纪初</td></tr>
+<tr><td>494年</td><td>北魏孝文帝迁都洛阳</td><td>公元5世纪末</td></tr></table>
+<p style="font-size:12.8px;color:var(--ink2);margin-top:13px;line-height:1.85"><b>换算口诀</b>：年份后两位不为 0 时，世纪 ＝ 前两位 ＋ 1。前 221 → 公元前 3 世纪；221 → 公元 3 世纪。<br><b>方向口诀</b>：公元前数字越大越早（前 221 比前 356 晚）；公元后数字越大越晚。</p>`},
+{id:'wenyan',tag:'文言',title:'文言史料题四步',sub:'七上文言材料多是教材原文改编，不需要逐字翻译。',html:`<div class="steps">
+<div class="step"><span class="sbn">1</span><div class="sc"><b>抓关键词，不逐字翻译</b><p>只看四类词：朝代名、人名、制度词、事件词。「封建亲戚，以藩屏周」→分封制；「分天下为36郡」→郡县制；「罢黜百家，尊崇儒术」→汉武帝。</p></div></div>
+<div class="step"><span class="sbn">2</span><div class="sc"><b>关键词对选项</b><p>把材料关键词与选项关键词做匹配，重合度高的优先。材料有「宗亲、功臣、诸侯」大概率考分封制。</p></div></div>
+<div class="step"><span class="sbn">3</span><div class="sc"><b>时间线验证</b><p>用课本时间线验证选项事件是否落在材料时间范围内，超范围即排除。</p></div></div>
+<div class="step"><span class="sbn">4</span><div class="sc"><b>生僻词跳过</b><p>不认识的词不纠结。高频文言词：封建＝分封、郡县＝郡县制、宗室＝王室同族、诸侯＝地方封君、变法＝改革、兼并＝吞并他国。</p></div></div></div>`},
+{id:'yicuo',tag:'易错',title:'易错陷阱速查',sub:'深圳卷高频干扰项模式，考前过一遍，少踩一个坑就是 2 分。',html:`<div class="pairs">
+<div class="pair"><b>打制石器 vs 磨制石器</b><p>元谋人／北京人／山顶洞人用<b>打制</b>；河姆渡／半坡居民用<b>磨制</b>——选项互换即错。</p></div>
+<div class="pair"><b>分封制 vs 郡县制</b><p>分封制（西周，血缘+功臣，诸侯自治）；郡县制（秦，中央任免，直接管辖）。</p></div>
+<div class="pair"><b>甲骨文 vs 金文</b><p>甲骨文刻在龟甲兽骨（商朝），我国已发现最早、体系较完整的文字；金文铸在青铜器上，晚于甲骨文。</p></div>
+<div class="pair"><b>元谋人 vs 北京人</b><p>元谋人约170万年，我国境内已确认最早的古人类；北京人约70万—20万年，会使用火并保存火种。</p></div>
+<div class="pair"><b>禅让制 vs 世袭制</b><p>尧舜禹禅让（传贤）；启继位开始世袭制（传子），「公天下」变「家天下」。</p></div>
+<div class="pair"><b>春秋争霸 vs 战国兼并</b><p>春秋：齐桓公等争当霸主；战国：七雄兼并灭国，战争更激烈，向统一过渡。</p></div>
+<div class="pair"><b>官渡之战 vs 赤壁之战</b><p>官渡为曹操<b>统一北方</b>奠基；赤壁为<b>三国鼎立</b>奠基。两者作用不能互换。</p></div>
+<div class="pair"><b>秦 vs 汉的「统一」</b><p>秦<b>建立</b>统一多民族封建国家；汉<b>巩固</b>大一统（推恩令、尊崇儒术、盐铁官营、五铢钱）。</p></div>
+<div class="pair"><b>商鞅变法 vs 秦始皇</b><p>商鞅「确立县制」「统一度量衡」是秦国变法措施；秦始皇是「全国推行郡县制」「统一全国度量衡标准」。</p></div>
+<div class="pair"><b>半坡 vs 河姆渡</b><p>半坡：黄河流域、种粟、半地穴式、彩陶；河姆渡：长江流域、种稻、干栏式、黑陶。三项对应不能串。</p></div>
+<div class="pair"><b>淝水之战的方向</b><p>东晋胜、前秦（苻坚）败，是以少胜多的战例——不要记反。</p></div>
+<div class="pair"><b>「开始／最早／标志／首次」</b><p>遇到必回课本核时间：最早人类（元谋人）、最早文字可考（商朝）、第一个王朝（夏）、第一次大规模农民起义（陈胜吴广）。</p></div></div>`},
+{id:'qiangfen',tag:'抢分',title:'不会做时的应急思路',sub:'只用于「完全没思路」时，别本末倒置。',html:`<div class="steps">
+<div class="step"><span class="sbn">1</span><div class="sc"><b>成对选项法</b><p>两个意思相反或对立的选项，答案常在它们之间（尤其「绝对化」vs「留有余地」的组合）。</p></div></div>
+<div class="step"><span class="sbn">2</span><div class="sc"><b>关键词重合法</b><p>材料解读题里，正确项往往与题干核心词呼应（朝代、制度、事件同名出现）。材料反复出现的词，选项里重复最多的优先。</p></div></div>
+<div class="step"><span class="sbn">3</span><div class="sc"><b>绝对词筛查法</b><p>「所有、都、彻底、废除、唯一、不再」等一刀切表述，十有八九是错项，先划掉。</p></div></div>
+<div class="step"><span class="sbn">4</span><div class="sc"><b>时间轴检验法</b><p>拿不准时把选项事件往时间轴上放：不在题干时间范围内的直接淘汰。</p></div></div></div>`},
+{id:'lianxi',tag:'练习',title:'怎么用这个题库',sub:'不同阶段用不同入口，别一上来就全库刷。',html:`<table class="tbl"><tr><th style="width:22%">阶段</th><th>用哪个入口</th><th style="width:30%">为什么</th></tr>
+<tr><td>刚学完一课</td><td>按课时练习 → 点该课</td><td>趁热打铁，只练本课考点</td></tr>
+<tr><td>单元复习</td><td>按课时练习 → 点单元</td><td>看该单元哪几课漏洞最多</td></tr>
+<tr><td>考前两周</td><td>高频冲刺</td><td>先拿稳 TOP10 必考考点</td></tr>
+<tr><td>考前一周</td><td>整卷真题 / 名校真题</td><td>限时整卷，练节奏与心态</td></tr>
+<tr><td>查漏补缺</td><td>错题重练</td><td>错题答对才移出，反复到掌握</td></tr>
+<tr><td>横向对照</td><td>外地真题</td><td>看不同地市同一考点的问法差异</td></tr></table>
+<p style="font-size:12.8px;color:var(--ink2);margin-top:13px;line-height:1.85">一个提醒：<b>不要只做整卷</b>。整卷的题目是混编的，错题分散在 20 课里，很难定位薄弱点。先用「按课时」把每一课的漏洞找出来，再用整卷验收，效率更高。</p>`}
+];
+function renderTips(){
+  $('tipsAll').innerHTML=TIPS.map(t=>'<div class="tc" id="tip-'+t.id+'"><div class="th"><span class="eh" style="margin:0">'+t.tag+'</span><h3>'+t.title+'</h3></div><div class="tsub">'+t.sub+'</div>'+t.html+'</div>').join('');
+  $('tipNav').innerHTML=TIPS.map(t=>'<a onclick="jumpTip(\''+t.id+'\')">'+t.title+'</a>').join('');
+  $('tipTotal').textContent=TIPS.length+' 个专题';
+}
+function jumpTip(id){
+  const el=$('tip-'+id);if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-124,behavior:'smooth'});
+}
+
+/* ================= 启动 ================= */
+window.addEventListener('DOMContentLoaded',()=>{
+  if(window.QDATA)init();
+  else{const s=document.createElement('script');s.src='data.js';s.onload=init;document.head.appendChild(s);}
+});
+</script>
+<script src="data.js"></script>
+</body>
+</html>
