@@ -219,6 +219,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .chip.u4{background:var(--red-soft);color:var(--red)}
 .chip.hard{background:#f8e8e3;color:var(--red)}
 .chip.img{background:#efe9f7;color:#6a4d8c}
+.chip.mock{background:var(--gold-soft);color:#8a6a1e}
 .qn{margin-left:8px;font-size:11px;color:var(--ink4);font-variant-numeric:tabular-nums;flex:0 0 auto}
 .qid{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;
   font-weight:700;letter-spacing:.03em;color:var(--ink3);background:var(--card2);
@@ -657,6 +658,7 @@ footer b{color:var(--ink2)}
     <p class="ssub">每套卷按原卷题序保留，可直接完整做一遍。计时器会记录你的总用时。</p>
     <div class="fgrid">
       <div class="frow"><span class="flab">地区</span><div class="filters" id="regionFilter"></div></div>
+      <div class="frow"><span class="flab">来源</span><div class="filters" id="kindFilter"></div></div>
       <div class="frow"><span class="flab">时段</span><div class="filters" id="paperFilter"></div></div>
       <div class="frow"><span class="flab">学年<br>范围</span><div class="fwrap"><div class="filters" id="yearFilter"></div><div class="fand">＋</div><div class="filters" id="scopeFilter"></div></div></div>
     </div>
@@ -888,6 +890,7 @@ function renderQ(){
     '<span class="chip u'+q.unit+'">第'+q.lesson+'课 '+esc(q.lessonName)+'</span>'+
     '<span class="chip">'+esc(q.point)+'</span>'+
     '<span class="chip'+(q.level==='提高'?' hard':'')+'">'+q.level+'</span>'+
+    (q.kind&&q.kind!=='真题'?'<span class="chip '+(q.kind==='拔高'?'hard':'mock')+'">'+q.kind+'卷</span>':'')+
     (q.qtype!=='文字材料'?'<span class="chip img">'+q.qtype+'</span>':'')+
     '<span class="qid" onclick="copyQid(\''+q.qid+'\',this)" title="点击复制题号">'+
       '<svg class="ic sm" viewBox="0 0 24 24"><path d="M9 4h9a1 1 0 011 1v9"/><path d="M6 8h9a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1V9a1 1 0 011-1z"/></svg>'+
@@ -956,7 +959,7 @@ function markAnswer(k,fresh){
   if(q.memo)h+='<div class="es"><span class="eh y">记忆要点</span><div class="memb">'+esc(q.memo)+'</div></div>';
   if(q.tags&&q.tags.length)h+='<div class="es"><div class="tl">'+q.tags.map(t=>'<i>'+esc(t)+'</i>').join('')+'</div></div>';
   h+='<div class="ml">题目编号：<b>'+esc(q.qid)+'</b> ｜ 课时：<b>第'+q.lesson+'课 '+esc(q.lessonName)+'</b> ｜ 考点：<b>'+esc(q.point)+'</b><br>'+
-     '来源：<b>'+esc(q.paper)+'</b> ｜ '+esc(q.year)+' · '+esc(q.stage)+' · 第'+q.num+'题</div>';
+     '来源：<b>'+esc(q.paper)+'</b>（'+esc(q.kind||'真题')+'）｜ '+esc(q.year)+' · '+esc(q.stage)+' · 第'+q.num+'题</div>';
   box.innerHTML=h;
   $('btnPrev').disabled=(QZ.i===0);
   $('btnNext').textContent=(QZ.i===QZ.list.length-1)?'查看结果 →':'下一题 →';
@@ -1147,11 +1150,15 @@ function openPaperList(){
   const ps=Object.values(PAPERS).sort((a,b)=>(b.year+b.stage).localeCompare(a.year+a.stage));
   $('paperTotal').textContent=ps.length+' 套';
   window._p=ps;
-  PFILTER={stage:'all',year:'all',scope:'all',region:'sz'};
+  PFILTER={stage:'all',year:'all',scope:'all',region:'sz',kind:'all'};
   // 地区：默认深圳
   $('regionFilter').innerHTML='<button class="fc on" onclick="filterRegion(\'sz\',this)">深圳卷</button>'+
     '<button class="fc" onclick="filterRegion(\'out\',this)">外地卷</button>'+
     '<button class="fc" onclick="filterRegion(\'all\',this)">全部</button>';
+  $('kindFilter').innerHTML='<button class="fc on" onclick="filterKind(\'all\',this)">全部</button>'+
+    '<button class="fc" onclick="filterKind(\'真题\',this)">真题</button>'+
+    '<button class="fc" onclick="filterKind(\'模拟\',this)">模拟</button>'+
+    '<button class="fc" onclick="filterKind(\'拔高\',this)">拔高</button>';
   $('paperFilter').innerHTML='<button class="fc on" onclick="filterPapers(\'all\',this)">全部时段</button>'+
     ['月考','期中','期末'].map(s=>'<button class="fc" onclick="filterPapers(\''+s+'\',this)">'+s+'</button>').join('');
   // 学年：2026-2027 倒序
@@ -1185,6 +1192,10 @@ function paperScope(p){
   if(maxL<=12) return 'mid';         // 期中范围（到第10—12课）
   return 'fin';                      // 期末/全册
 }
+function filterKind(k,el){
+  document.querySelectorAll('#kindFilter .fc').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on'); PFILTER.kind=k; applyPaperFilter();
+}
 function filterRegion(reg,el){
   document.querySelectorAll('#regionFilter .fc').forEach(e=>e.classList.remove('on'));
   el.classList.add('on'); PFILTER.region=reg; applyPaperFilter();
@@ -1196,6 +1207,8 @@ function applyPaperFilter(){
   if(PFILTER.stage!=='all')ps=ps.filter(p=>p.stage===PFILTER.stage);
   if(PFILTER.year!=='all')ps=ps.filter(p=>p.year===PFILTER.year);
   if(PFILTER.scope!=='all')ps=ps.filter(p=>paperScope(p)===PFILTER.scope);
+  if(PFILTER.kind!=='all')ps=ps.filter(p=>{
+    const k=BY_ID[p.ids[0]]&&BY_ID[p.ids[0]].kind||'真题'; return k===PFILTER.kind;});
   renderPaperList(ps);
   const n=ps.reduce((a,b)=>a+b.ids.length,0);
   $('paperTotal').textContent=ps.length+' 套 · '+n+' 题';
@@ -1208,14 +1221,19 @@ function filterPapers(st,el){
 }
 function renderPaperList(ps){
   if(!ps.length){
-    $('paperList').innerHTML='<div class="empty" style="padding:40px 20px"><div class="ei">◎</div><h3>没有符合条件的卷子</h3><p>换一个时段或学年试试。</p></div>';
+    $('paperList').innerHTML='<div class="empty" style="padding:40px 20px"><div class="ei">◎</div><h3>没有符合条件的卷子</h3><p>换一个条件试试。</p></div>';
     return;
   }
-  $('paperList').innerHTML=ps.map(p=>
-    '<button class="lrow" onclick="startPaper(\''+esc(p.name).replace(/'/g,"\\'")+'\')">'+
-    '<span class="lm"><span class="lt">'+esc(p.school||p.city||'统考')+'</span>'+
-    '<span class="ls">'+esc(p.name)+'</span></span>'+
-    '<span class="lc">'+esc(p.year)+' '+esc(p.stage)+' · '+p.ids.length+' 题</span></button>').join('');
+  $('paperList').innerHTML=ps.map(p=>{
+    const q0=BY_ID[p.ids[0]]||{};
+    const kn=q0.kind||'真题';
+    const lab=p.school||(kn!=='真题'?kn+'卷':(p.city||'统考'));
+    const tag=kn!=='真题'?'<b style="color:var(--gold)">'+esc(kn)+'</b> · ':'';
+    return '<button class="lrow" onclick="startPaper(\''+esc(p.name).replace(/'/g,"\\'")+'\')">'+
+      '<span class="lm"><span class="lt">'+esc(lab)+'</span>'+
+      '<span class="ls">'+esc(p.name)+'</span></span>'+
+      '<span class="lc">'+tag+esc(p.year)+' '+esc(p.stage)+' · '+p.ids.length+' 题</span></button>';
+  }).join('');
 }
 function openWrongPage(){
   go('wrong');
