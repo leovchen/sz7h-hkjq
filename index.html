@@ -7,7 +7,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
-<script>
+<script src="data/idx.js" defer></script>
+<script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
   try{
@@ -355,6 +356,14 @@ html.no-serif .sh h2,html.no-serif .tc h3,html.no-serif .sec-h h2{font-family:va
   /* 练习页内操作条在手机上隐藏，统一走底部固定条 */
   #page-quiz .act{display:none}
 }
+
+/* ===== 详情加载态 ===== */
+.qload{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:44vh;gap:16px;color:var(--ink3)}
+.qload p{font-size:13.5px;margin:0}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line2);
+  border-top-color:var(--green);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ===== 搜题 ===== */
 .srchbar{display:flex;align-items:center;gap:10px;margin:6px 0 14px;padding:12px 16px;
@@ -873,8 +882,48 @@ function timerMarkQ(){
 }
 
 /* ================= 初始化 ================= */
+/* ============ 详情懒加载（按单元） ============ */
+const DETAIL={loaded:{},loading:{},waiting:[]};
+const IDXF=['id','qid','unit','lesson','lessonName','point','paper','year','stage',
+            'school','city','kind','level','qtype','ans','stemBrief'];
+function fromIdx(a){
+  const o={};IDXF.forEach((k,i)=>o[k]=a[i]);
+  o.stem=o.stemBrief||'';o._lite=true;return o;
+}
+function hydrate(list){
+  if(!Array.isArray(list))return;
+  // 把详情合并回 BY_ID 与 Q
+  list.forEach(full=>{
+    const base=BY_ID[full.id];
+    if(base)Object.assign(base,full,{_lite:false});
+  });
+}
+function loadUnit(u){
+  if(u==null)return Promise.resolve();
+  if(DETAIL.loaded[u])return Promise.resolve();
+  if(DETAIL.loading[u])return DETAIL.loading[u];
+  DETAIL.loading[u]=new Promise(res=>{
+    const sc=document.createElement('script');
+    sc.src='data/d'+u+'.js';
+    sc.onload=()=>{hydrate(window['QD_'+u]);if(Array.isArray(window['QD_'+u]))DETAIL.loaded[u]=true;delete DETAIL.loading[u];res();};
+    sc.onerror=()=>{delete DETAIL.loading[u];res();};
+    document.head.appendChild(sc);
+  });
+  return DETAIL.loading[u];
+}
+function needUnits(ids){
+  const us=new Set();
+  (ids||[]).forEach(id=>{const q=BY_ID[id];if(q&&q._lite)us.add(q.unit||0);});
+  return [...us];
+}
+function ensureDetail(ids){
+  const us=needUnits(ids);
+  if(!us.length)return Promise.resolve();
+  return Promise.all(us.map(u=>loadUnit(u)));
+}
 function init(){
-  Q=window.QDATA||[];
+  const idx=window.QIDX||window.QDATA||[];
+  Q=Array.isArray(idx[0])?idx.map(fromIdx):idx.slice();
   Q.forEach(q=>{
     BY_ID[q.id]=q;
     (POINTS[q.point]=POINTS[q.point]||{name:q.point,lesson:q.lesson,unit:q.unit,ids:[],papers:new Set()}).ids.push(q.id);
@@ -897,6 +946,10 @@ function init(){
   $('m5c').textContent=Object.keys(CITIES).length+' 市';
   $('m5cq').textContent=Q.filter(q=>q.city&&q.city!=='深圳').length+' 题';
   renderSchoolGrid();renderUnits();renderRanks();renderTipPreview();renderTips();refreshHud();
+  // 后台静默预取详情，首屏不等待
+  const prefetch=()=>[0,1,2,3,4].forEach(u=>loadUnit(u));
+  if('requestIdleCallback' in window)requestIdleCallback(prefetch,{timeout:3000});
+  else setTimeout(prefetch,1200);
 }
 function refreshHud(){
   const d=LS.get('done',0),r=LS.get('right',0);
@@ -972,11 +1025,33 @@ let QZ={list:[],i:0,answers:{},title:'',sub:'',from:'home',label:'返回上一�
 function startQuiz(ids,title,sub,from,label){
   ids=(ids||[]).filter(id=>BY_ID[id]);
   if(!ids.length){alert('这里暂时没有题目。');return;}
-  QZ={list:ids.map(id=>BY_ID[id]),i:0,answers:{},title:title,sub:sub,from:from||'home',label:label||'返回上一层'};
+  const go2=()=>{
+    QZ={list:ids.map(id=>BY_ID[id]),i:0,answers:{},title:title,sub:sub,from:from||'home',label:label||'返回上一层'};
+    $('qzTitle').textContent=title;$('qzSub').textContent=sub;
+    $('qzResult').classList.remove('on');
+    $('quizBack').textContent=QZ.label;
+    go('quiz');timerStart();renderQ();
+  };
+  const pending=needUnits(ids);
+  if(!pending.length){go2();return;}
+  // 详情未就绪：先进入练习页并显示加载态，避免点了没反应
+  go('quiz');
   $('qzTitle').textContent=title;$('qzSub').textContent=sub;
-  $('qzResult').classList.remove('on');
-  $('quizBack').textContent=QZ.label;
-  go('quiz');timerStart();renderQ();
+  $('quizBack').textContent=label||'返回上一层';
+  $('qzProg').textContent='';$('qzBar').style.width='0';
+  $('qzContent').innerHTML='<div class="qload"><div class="spin"></div><p>正在加载题目详情…</p></div>';
+  $('qnav').classList.remove('on');
+  ensureDetail(ids).then(()=>{
+    const still=needUnits(ids);
+    if(still.length){
+      $('qzContent').innerHTML='<div class="qload"><div class="ei" style="font-size:26px">⚠</div>'+
+        '<p>题目详情加载失败，可能是网络中断。</p>'+
+        '<button class="btn gho sm" onclick="retryLoad()">重试</button></div>';
+      window._retry={ids,title,sub,from,label};
+      return;
+    }
+    go2();
+  });
 }
 function renderQ(){
   if(QZ.i>=QZ.list.length){showResult();return;}
@@ -1105,6 +1180,15 @@ function copyQid(id,el){
     ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();
   }
 }
+function retryLoad(){
+  const r=window._retry;if(!r)return;
+  $('qzContent').innerHTML='<div class="qload"><div class="spin"></div><p>正在重新加载…</p></div>';
+  Object.keys(DETAIL.loading).forEach(k=>delete DETAIL.loading[k]);
+  ensureDetail(r.ids).then(()=>{
+    if(needUnits(r.ids).length){$('qzContent').innerHTML='<div class="qload"><div class="ei" style="font-size:26px">⚠</div><p>仍然失败，请检查网络后刷新页面。</p></div>';return;}
+    startQuiz(r.ids,r.title,r.sub,r.from,r.label);
+  });
+}
 function nextQ(){
   const q=QZ.list[QZ.i];
   if(!QZ.answers[q.id]){        // 跳过的题也记时，但不计入正确率分子
@@ -1199,7 +1283,7 @@ function buildIndex(){
   if(SIDX)return;
   SIDX=Q.map(q=>({
     id:q.id,
-    stem:(q.stem||'')+' '+((q.body||[]).join(' ')),
+    stem:(q.stem||q.stemBrief||'')+' '+((q.body||[]).join(' ')),
     opt:(q.opts||[]).join(' '),
     expl:((q.explHead||q.expl||'')+' '+(q.explOpts||[]).map(o=>o.text).join(' ')),
     point:(q.point||'')+' 第'+q.lesson+'课 '+(q.lessonName||'')+' '+((q.tags||[]).join(' ')),
@@ -1583,10 +1667,9 @@ function jumpTip(id){
 
 /* ================= 启动 ================= */
 window.addEventListener('DOMContentLoaded',()=>{
-  if(window.QDATA)init();
-  else{const s=document.createElement('script');s.src='data.js';s.onload=init;document.head.appendChild(s);}
+  if(window.QIDX||window.QDATA){init();}
+  else{const s=document.createElement('script');s.src='data/idx.js';s.onload=init;document.head.appendChild(s);}
 });
 </script>
-<script src="data.js"></script>
 </body>
 </html>
