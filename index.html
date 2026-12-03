@@ -718,8 +718,8 @@ const LS={get(k,d){try{const v=localStorage.getItem('sz7h_'+k);return v?JSON.par
 let HISTORY=['home'];
 const $=id=>document.getElementById(id);
 const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const UN=['','第一单元 史前时期','第二单元 夏商周时期','第三单元 秦汉时期','第四单元 三国两晋南北朝'];
-const UND=['','中国境内早期人类与文明的起源（1—3课）','早期国家与社会变革（4—8课）','统一多民族国家的建立和巩固（9—15课）','政权分立与民族交融（16—20课）'];
+const UN=['','第一单元 史前时期','第二单元 夏商周时期','第三单元 秦汉时期','第四单元 三国两晋南北朝时期'];
+const UND=['','原始社会与中华文明的起源（1—3课）','奴隶制王朝的更替和向封建社会的过渡（4—8课）','统一多民族封建国家的建立和巩固（9—15课）','政权分立与民族交融（16—20课）'];
 
 /* ================= 导航 ================= */
 function go(p,record){
@@ -821,7 +821,7 @@ function renderSchoolGrid(){
 function renderUnits(){
   let h='';
   for(let u=1;u<=4;u++){
-    const ls=Object.values(LESSONS).filter(l=>l.unit===u&&l.n>0).sort((a,b)=>a.n-b.n);
+    const ls=Object.values(LESSONS).filter(l=>l.unit===u&&l.n>0&&l.n<99).sort((a,b)=>a.n-b.n);
     if(!ls.length)continue;
     const t=ls.reduce((a,b)=>a+b.ids.length,0);
     h+='<div class="ub" data-u="'+u+'"><button class="uh" onclick="toggleUnit(this)">'+
@@ -835,12 +835,23 @@ function renderUnits(){
     });
     h+='</div></div>';
   }
+  // 综合题（跨课）
+  const zg=Q.filter(q=>q.lesson===0);
+  if(zg.length){
+    const pts=[...new Set(zg.map(q=>q.point))];
+    h+='<div class="ub"><button class="uh" onclick="toggleUnit(this)">'+
+      '<span class="un">※</span><span class="ui"><b>跨课综合题</b><span>不属于单一课时，涉及多课或全册归纳</span></span>'+
+      '<span class="uc"><b>'+zg.length+'</b>题</span><span class="expbtn"><span class="etxt">展开</span><span class="car"><svg class="ic sm" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span></button>'+
+      '<div class="ls"><button class="lr" onclick="startComprehensive()"><span class="ln">全部</span>'+
+      '<span class="lt">跨课综合题（朝代更替·时序·通史归纳）</span><span class="lc">'+zg.length+' 题</span></button></div></div>';
+  }
   $('unitList').innerHTML=h;
   const f=$('unitList').querySelector('.ub');if(f)f.classList.add('open');
 }
 function toggleUnit(b){b.parentElement.classList.toggle('open');}
 function renderRanks(){
-  const arr=Object.values(POINTS).map(p=>({name:p.name,lesson:p.lesson,n:p.ids.length,ps:p.papers.size}))
+  const arr=Object.values(POINTS).filter(p=>p.lesson>0)
+    .map(p=>({name:p.name,lesson:p.lesson,n:p.ids.length,ps:p.papers.size}))
     .sort((a,b)=>b.n-a.n).slice(0,10);
   const mx=arr[0]?arr[0].n:1;
   $('rankList').innerHTML=arr.map((p,i)=>
@@ -1070,6 +1081,12 @@ function startWrong(){
 }
 
 /* ================= 列表页 ================= */
+function startComprehensive(){
+  const ids=Q.filter(q=>q.lesson===0).map(q=>q.id);
+  const cur=HISTORY[HISTORY.length-1]||'home';
+  startQuiz(ids,'跨课综合题','朝代更替·时序·通史归纳，共 '+ids.length+' 题',cur,
+    cur==='points'?'返回课时列表':'返回首页');
+}
 function startPointList(){
   go('points');
   $('unitFilter').innerHTML='<button class="fc on" onclick="filterUnits(0,this)">全部</button>'+
@@ -1085,7 +1102,7 @@ function renderPointList(u){
   let h='';
   for(let ui=1;ui<=4;ui++){
     if(u&&ui!==u)continue;
-    const ls=Object.values(LESSONS).filter(l=>l.unit===ui&&l.n>0).sort((a,b)=>a.n-b.n);
+    const ls=Object.values(LESSONS).filter(l=>l.unit===ui&&l.n>0&&l.n<99).sort((a,b)=>a.n-b.n);
     if(!ls.length)continue;
     const t=ls.reduce((a,b)=>a+b.ids.length,0);
     h+='<div class="ub'+(u?' open':'')+'" data-u="'+ui+'"><button class="uh" onclick="toggleUnit(this)">'+
@@ -1266,7 +1283,7 @@ const TIPS=[
 <div class="pair"><b>打制石器 vs 磨制石器</b><p>元谋人／北京人／山顶洞人用<b>打制</b>；河姆渡／半坡居民用<b>磨制</b>——选项互换即错。</p></div>
 <div class="pair"><b>分封制 vs 郡县制</b><p>分封制（西周，血缘+功臣，诸侯自治）；郡县制（秦，中央任免，直接管辖）。</p></div>
 <div class="pair"><b>甲骨文 vs 金文</b><p>甲骨文刻在龟甲兽骨（商朝），我国已发现最早、体系较完整的文字；金文铸在青铜器上，晚于甲骨文。</p></div>
-<div class="pair"><b>元谋人 vs 北京人</b><p>元谋人约170万年，我国境内已确认最早的古人类；北京人约70万—20万年，会使用火并保存火种。</p></div>
+<div class="pair"><b>元谋人 vs 北京人</b><p>元谋人约170万年，是我国境内目前已知最早的古人类之一；北京人约70万—20万年，会使用火并保存火种。</p></div>
 <div class="pair"><b>禅让制 vs 世袭制</b><p>尧舜禹禅让（传贤）；启继位开始世袭制（传子），「公天下」变「家天下」。</p></div>
 <div class="pair"><b>春秋争霸 vs 战国兼并</b><p>春秋：齐桓公等争当霸主；战国：七雄兼并灭国，战争更激烈，向统一过渡。</p></div>
 <div class="pair"><b>官渡之战 vs 赤壁之战</b><p>官渡为曹操<b>统一北方</b>奠基；赤壁为<b>三国鼎立</b>奠基。两者作用不能互换。</p></div>
