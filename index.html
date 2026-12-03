@@ -296,6 +296,33 @@ h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3;letter-spacing:-.01em}
 .act .sp{margin-left:auto;font-size:11px;color:var(--ink3)}
 .act .qt{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
 
+/* ===== 底部操作条（手机） ===== */
+.qnav{display:none}
+@media(max-width:900px){
+  .qnav.on{display:flex;align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(253,251,244,.97);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line2);box-shadow:0 -6px 20px -12px rgba(60,50,35,.3)}
+  .qnb{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    padding:11px 15px;border-radius:10px;font-size:14px;font-weight:600;
+    background:var(--card2);border:1px solid var(--line2);color:var(--ink2);
+    transition:.13s;flex:0 0 auto}
+  .qnb:active{transform:scale(.97)}
+  .qnb:disabled{opacity:.35}
+  .qnb.pri{background:var(--green);border-color:var(--green);color:#fff;flex:1;
+    box-shadow:0 2px 8px -2px rgba(47,90,68,.5)}
+  .qnb .ic{opacity:.85}
+  .qnb.pri.wait{background:var(--card);border-color:var(--line2);color:var(--ink3);
+    box-shadow:none;font-weight:500}
+  .qnc{flex:0 0 auto;font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums;
+    padding:0 2px;text-align:center;line-height:1.2}
+  .qnc b{font-size:15px;font-weight:700;color:var(--ink)}
+  .qnc s{text-decoration:none;color:var(--ink4);margin:0 1px}
+  #page-quiz.on{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  /* 练习页内操作条在手机上隐藏，统一走底部固定条 */
+  #page-quiz .act{display:none}
+}
+
 /* ===== 结果 ===== */
 .res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   padding:32px 26px;margin-top:24px;text-align:center;box-shadow:var(--shadow);display:none}
@@ -687,6 +714,13 @@ footer b{color:var(--ink2)}
   </div>
   <div id="qzContent"></div>
   <div class="res" id="qzResult"></div>
+  <div class="qnav" id="qnav">
+    <button class="qnb" id="qnbPrev" onclick="prevQ()">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>上一题</button>
+    <div class="qnc" id="qnc"><b>1</b><s>/</s>1</div>
+    <button class="qnb pri" id="qnbNext" onclick="nextQ()">下一题
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
 </div>
 
 <!-- ============ 错题 ============ -->
@@ -913,7 +947,22 @@ function renderQ(){
     '<button class="btn pri sm" id="btnNext" onclick="nextQ()">下一题 →</button>'+
     '<span class="qt" id="qTime"></span><span class="sp" id="actHint">选一个选项，立即判分</span></div>';
   $('qzContent').innerHTML=h;
+  $('qnav').classList.add('on');
+  syncNav();
   if(QZ.answers[q.id])markAnswer(QZ.answers[q.id].pick,false);
+}
+/* 底部操作条状态同步 */
+function syncNav(){
+  if(!$('qnav'))return;
+  const n=QZ.list.length;
+  $('qnc').innerHTML='<b>'+(QZ.i+1)+'</b><s>/</s>'+n;
+  $('qnbPrev').disabled=(QZ.i===0);
+  const nx=$('qnbNext'),answered=!!QZ.answers[QZ.list[QZ.i].id],last=(QZ.i===n-1);
+  const arrow='<svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  if(last)          nx.innerHTML='查看结果'+arrow;
+  else if(answered) nx.innerHTML='下一题'+arrow;
+  else              nx.innerHTML='跳过此题'+arrow;
+  nx.classList.toggle('wait',!answered);
 }
 function pick(k){
   const q=QZ.list[QZ.i];
@@ -967,6 +1016,17 @@ function markAnswer(k,fresh){
   const last=TIMER.perQ[TIMER.perQ.length-1];
   if(last)$('qTime').textContent='本题用时 '+fmt(last);
   $('qzBar').style.width=((QZ.i+1)/QZ.list.length*100)+'%';
+  syncNav();
+  // 手机端：解析往往在首屏之外，答完自动把「正确答案」条滚到视线内
+  if(fresh&&window.innerWidth<=620){
+    requestAnimationFrame(()=>{
+      const r=box.getBoundingClientRect();
+      if(r.top>window.innerHeight-120){          // 只有当解析确实在屏下才滚动
+        const y=r.top+window.scrollY-124;
+        window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+      }
+    });
+  }
 }
 function copyQid(id,el){
   const done=()=>{const t=el.querySelector('span');if(el.dataset.t){return;}
@@ -989,9 +1049,9 @@ function nextQ(){
     if(TIMER.on&&!TIMER.paused&&TIMER.qStart)TIMER.perQ.push(now-TIMER.qStart);
     TIMER.qStart=now;
   }
-  if(QZ.i<QZ.list.length-1){QZ.i++;renderQ();}else showResult();
+  if(QZ.i<QZ.list.length-1){QZ.i++;renderQ();window.scrollTo({top:0,behavior:'instant'});}else showResult();
 }
-function prevQ(){if(QZ.i>0){QZ.i--;renderQ();}}
+function prevQ(){if(QZ.i>0){QZ.i--;renderQ();window.scrollTo({top:0,behavior:'instant'});}}
 function showResult(){
   const n=QZ.list.length,ans=QZ.answers;
   const done=QZ.list.filter(q=>ans[q.id]).length;
@@ -1036,6 +1096,7 @@ function showResult(){
     '<button class="btn gho sm" onclick="openWrongPage()">看错题本</button>'+
     '<button class="btn gho sm" onclick="goBack()">返回上一层</button></div>';
   $('qzContent').innerHTML='';
+  $('qnav').classList.remove('on');
   $('qzProg').textContent=n+' / '+n;$('qzBar').style.width='100%';
   $('timerText').textContent=fmt(total);$('timerLabel').textContent='总用时';
   window.scrollTo({top:0,behavior:'smooth'});
