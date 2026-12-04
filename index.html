@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-04-j">
+<meta name="build" content="2026-12-04-k">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261204j"></script>
+<script src="data/meta.js?v=20261204k"></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -965,7 +965,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204j');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204k');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -973,12 +973,13 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204j').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204k').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
       COREF.forEach((k,i)=>{ if(k!=='_p')o[k]=a[i]; });
-      o.unit=unitOf(o.lesson);
+      o.shard=u;                       // 数据分片号，只用于找 d{u}.js
+      o.unit=unitOf(o.lesson);         // 教学单元（1-4），只用于分组显示
       o._pi=a[3];                       // 卷名编号，稍后用字典解析
       o.paper='';o.lessonName='';
       o.stem='';o.stemBrief='';
@@ -1027,7 +1028,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204j').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204k').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1037,20 +1038,20 @@ async function ensureTopic(u){
   return LOADING.topic[u];
 }
 /* 详情（选项/解析/图片） */
+/* 返回详情还没加载的题所属的"数据分片"集合（不是教学单元！） */
 function needUnits(ids){
   const us=new Set();
-  (ids||[]).forEach(id=>{const q=BY_ID[id];if(q&&q._lite)us.add(q.unit||0);});
+  (ids||[]).forEach(id=>{
+    const q=BY_ID[id];
+    if(q&&q._lite)us.add(q.shard!=null?q.shard:(q.unit||0));
+  });
   return [...us];
 }
-async function ensureDetail(ids){
-  const us=new Set();
-  (ids||[]).forEach(id=>{const q=BY_ID[id];if(q&&q._lite)us.add(q.unit||0);});
-  await Promise.all([...us].map(u=>loadDetail(u)));
-}
+async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDetail(u)));}
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204j').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204k').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1060,7 +1061,13 @@ function hydrate(list){
   if(!Array.isArray(list))return;
   list.forEach(full=>{
     const base=BY_ID[full.id];
-    if(base)Object.assign(base,full,{_lite:false});
+    if(base){
+      // 详情分片里可能夹带 unit/shard，索引里的才是准的，先存后还原
+      const u=base.unit, sh=base.shard;
+      Object.assign(base,full,{_lite:false});
+      if(u!=null)base.unit=u;
+      if(sh!=null)base.shard=sh;
+    }
   });
 }
 /* 初始化所有单元的核心索引（进入列表/搜索时用） */
