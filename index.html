@@ -911,6 +911,7 @@ async function ensureDict(){
   if(DICT.p.length)return;
   if(!window.QDICT){try{await loadScript('data/dict.js');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
+  applyDict();
 }
 /* 按单元取核心索引（单片最大 106KB） */
 async function ensureCore(u){
@@ -921,8 +922,8 @@ async function ensureCore(u){
       if(BY_ID[a[0]])return;
       const o={_lite:true,unit:u};
       COREF.forEach((k,i)=>{ if(k!=='_p')o[k]=a[i]; });
-      o.paper=(window.QDICT.p||DICT.p)[a[3]];
-      o.lessonName=(DICT.l||{})[o.lesson]||'';
+      o._pi=a[3];                       // 卷名编号，稍后用字典解析
+      o.paper='';o.lessonName='';
       o.stem='';o.stemBrief='';
       Q.push(o);BY_ID[o.id]=o;
       indexOne(o);
@@ -930,6 +931,18 @@ async function ensureCore(u){
     LAZY.core[u]=true;delete LOADING.core[u];
   }).catch(()=>{delete LOADING.core[u];});
   return LOADING.core[u];
+}
+/* 字典到位后，补齐所有已加载题的卷名与课时名 */
+function applyDict(){
+  const P=(DICT.p||[]),L=(DICT.l||{});
+  Q.forEach(q=>{
+    if(q._pi!=null&&!q.paper)q.paper=P[q._pi]||'';
+    if(!q.lessonName)q.lessonName=L[q.lesson]||'';
+  });
+  // 回填 LESSONS 名称（建索引时 dict 可能未到）
+  Object.keys(LESSONS).forEach(k=>{
+    if(!LESSONS[k].name)LESSONS[k].name=L[k]||'';
+  });
 }
 /* 题干池（列表摘要、搜索用） */
 async function ensureTopic(u){
@@ -974,8 +987,11 @@ function hydrate(list){
 /* 初始化所有单元的核心索引（进入列表/搜索时用） */
 async function ensureIndex(){
   if(Q.length)return;
-  await ensureDict();
-  await Promise.all([0,1,2,3,4].map(u=>ensureCore(u)));
+  await Promise.all([
+    ensureDict(),
+    Promise.all([0,1,2,3,4].map(u=>ensureCore(u)))
+  ]);
+  applyDict();
   await Promise.all([0,1,2,3,4].map(u=>ensureTopic(u)));
   document.documentElement.classList.remove('lazy');
 }
@@ -1138,6 +1154,8 @@ function renderTipPreview(){
 /* ================= 练习引擎 ================= */
 let QZ={list:[],i:0,answers:{},title:'',sub:'',from:'home',label:'返回上一层'};
 function startQuiz(ids,title,sub,from,label){
+  // 预取详情（与后续渲染并行，减少一次串行等待）
+  if(ids&&ids.length)ensureDetail(ids.slice(0,60));
   if(!Q.length){toast('题库数据正在加载，请稍候…');return;}
   ids=(ids||[]).filter(id=>BY_ID[id]);
   if(!ids.length){toast('这里暂时没有题目。');return;}
@@ -1519,8 +1537,10 @@ async function startPoint(name){
 async function startLesson(n){
   // 只加载该课所属单元（第1-3课→单元1，4-8→2，9-15→3，16-20→4）
   const u=n<=3?1:n<=8?2:n<=15?3:4;
-  await ensureDict();
-  if(!LESSONS[n])await ensureCore(u);
+  const dictP=ensureDict();
+  const coreP=LESSONS[n]?Promise.resolve():ensureCore(u);
+  await Promise.all([dictP,coreP]);
+  applyDict();
   const l=LESSONS[n];
   if(!l){toast('该课数据加载失败，请重试');return;}
   const ids=[...l.ids].sort((a,b)=>a-b);
