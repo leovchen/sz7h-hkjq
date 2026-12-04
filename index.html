@@ -2,13 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-04-c">
+<meta name="build" content="2026-12-04-d">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
-<script src="data/meta.js?v=20261204c"></script>
+<link rel="dns-prefetch" href="//leovchen.github.io">
+<script src="data/meta.js?v=20261204d"></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -918,7 +919,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204c');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204d');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -926,7 +927,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204c').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204d').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true,unit:u};
@@ -957,7 +958,7 @@ function applyDict(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204c').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204d').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -980,7 +981,7 @@ async function ensureDetail(ids){
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204c').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204d').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1214,16 +1215,16 @@ function renderQ(){
       esc(q.qid)+'</span>'+
     '<span class="qn">'+(QZ.i+1)+'/'+QZ.list.length+'</span></div>';
   h+='<div class="stem"><p>'+esc(q.stem)+'</p>';
-  (q.stemImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" loading="lazy" alt="题目配图">');
+  (q.stemImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" decoding="async" fetchpriority="high" alt="题目配图">');
   (q.body||[]).forEach(b=>{if(b)h+='<p>'+esc(b)+'</p>'});
   (q.tables||[]).forEach(t=>h+=t);
-  (q.bodyImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" loading="lazy" alt="题目配图">');
+  (q.bodyImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" decoding="async" alt="题目配图">');
   h+='</div><div class="opts" id="optBox">';
   q.opts.forEach((o,i)=>{
     const im=(q.optImg||[])[i]||[];
     if(!o&&!im.length)return;
     h+='<button class="opt" data-k="'+K[i]+'" onclick="pick(\''+K[i]+'\')"><span class="k">'+K[i]+
-      '</span><span class="v">'+esc(o)+im.map(s=>'<img src="'+imgSrc(s)+'" loading="lazy" alt="">').join('')+'</span></button>';
+      '</span><span class="v">'+esc(o)+im.map(s=>'<img src="'+imgSrc(s)+'" decoding="async" alt="">').join('')+'</span></button>';
   });
   h+='</div><div class="exp" id="expBox"></div></div>'+
     '<div class="act"><button class="btn gho sm" id="btnPrev" onclick="prevQ()">上一题</button>'+
@@ -1233,6 +1234,18 @@ function renderQ(){
   $('qnav').classList.add('on');
   syncNav();
   if(QZ.answers[q.id])markAnswer(QZ.answers[q.id].pick,false);
+  prefetchImgs(QZ.i+1);
+  prefetchImgs(QZ.i+2);
+}
+/* 提前把接下来两题的配图拉进缓存：图片本身只有 ~9KB，慢在每次请求的往返 */
+const _pf={};
+function prefetchImgs(idx){
+  const q=QZ.list[idx];if(!q)return;
+  const all=[].concat(q.stemImg||[],q.bodyImg||[],...(q.optImg||[]));
+  all.forEach(s=>{
+    const u=imgSrc(s);if(!u||_pf[u])return;_pf[u]=1;
+    const im=new Image();im.decoding='async';im.src=u;
+  });
 }
 /* 底部操作条状态同步 */
 function syncNav(){
@@ -1844,17 +1857,8 @@ window.addEventListener('DOMContentLoaded',()=>{
   // 1) 先用 4KB meta 把首页渲染出来（零等待）
   const okMeta=renderMeta();
   if(!okMeta)console.warn('meta 未加载，首页统计为空');
-  // 2) 索引：已就绪则直接用，否则空闲/load 后拉取
-  const bootIdx=()=>{
-    if(window.QIDX){init();return;}
-    const sc=document.createElement('script');
-    sc.src='data/idx.js';
-    sc.onload=()=>{init();document.documentElement.classList.remove('lazy');};
-    sc.onerror=()=>{document.documentElement.classList.remove('lazy');};
-    document.head.appendChild(sc);
-  };
-  if(window.QIDX){init();}
-  else{document.documentElement.classList.add('lazy');}  // 需要时再拉（见 ensureIndex）
+  // 2) 全量索引按需拉取（进入列表/搜索时由 ensureIndex 触发），首屏不受其阻塞
+  if(!Q.length)document.documentElement.classList.add('lazy');
 });
 </script>
 </body>
