@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-04-m">
+<meta name="build" content="2026-12-04-n">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261204m"></script>
+<script src="data/meta.js?v=20261204n"></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -951,8 +951,8 @@ function timerMarkQ(){
 
 /* ================= 初始化 ================= */
 /* ============ 分单元懒加载（核心 / 题干 / 详情 三层） ============ */
-const LAZY={core:{},topic:{},detail:{}};   // 已加载标记
-const LOADING={core:{},topic:{},detail:{}};
+const LAZY={core:{},topic:{},detail:{},expl:{}};   // 已加载标记（expl=解析层，按需取）
+const LOADING={core:{},topic:{},detail:{},expl:{}};
 let DICT={p:[],l:{}};
 
 /* 核心索引列：id,qid,lesson,paperIdx,year,stage,school,city,kind,level,qtype,ans,point */
@@ -977,7 +977,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204m');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204n');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -985,7 +985,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204m').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204n').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1040,7 +1040,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204m').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204n').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1063,11 +1063,33 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204m').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204n').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
   return LOADING.detail[u];
+}
+/* 解析层：解析占全部数据的 2/3，做题时用不到，交卷看解析时才取。
+   这样首次拿题只需下载"题干+选项"层（约 1/10 体积）。 */
+async function loadExpl(u){
+  if(LAZY.expl[u])return;
+  if(LOADING.expl[u])return LOADING.expl[u];
+  LOADING.expl[u]=loadScript('data/x'+u+'.js?v=20261204n').then(()=>{
+    (window['QX_'+u]||[]).forEach(ex=>{
+      const q=BY_ID[ex.id];
+      if(!q)return;
+      Object.keys(ex).forEach(k=>{ if(k!=='id')q[k]=ex[k]; });
+    });
+    LAZY.expl[u]=true;delete LOADING.expl[u];
+  }).catch(()=>{delete LOADING.expl[u];});
+  return LOADING.expl[u];
+}
+/* 某题需要解析时调用：把它所属分片的解析层拉下来 */
+function needExpl(id){
+  const q=BY_ID[id];
+  if(!q)return Promise.resolve();
+  const u=q.shard!=null?q.shard:(q.unit||0);
+  return loadExpl(u).catch(()=>{});
 }
 function hydrate(list){
   if(!Array.isArray(list))return;
@@ -1089,13 +1111,15 @@ async function ensureIndex(){
   if(indexReady())return;
   if(_ensuring)return _ensuring;
   _ensuring=(async()=>{
+    // ① 拿题只需 dict + 核心索引（题干池 t*.js 只服务列表摘要/搜索，不阻塞答题）
     await Promise.all([
       ensureDict(),
       Promise.all([0,1,2,3,4].map(u=>ensureCore(u)))
     ]);
     applyDict();
-    await Promise.all([0,1,2,3,4].map(u=>ensureTopic(u)));
     document.documentElement.classList.remove('lazy');
+    // ② 题干池降级为后台补：不 await，让入口立刻能拿题
+    Promise.all([0,1,2,3,4].map(u=>ensureTopic(u))).catch(()=>{});
   })();
   try{await _ensuring;}finally{_ensuring=null;}
 }
@@ -1310,7 +1334,9 @@ function startQuiz(ids,title,sub,from,label){
   if(ids&&ids.length)ensureDetail(ids.slice(0,60));
   ids=(ids||[]).filter(id=>BY_ID[id]);
   if(!ids.length){toast('这个范围暂时没有题目。');return;}
+  let _gone=false;
   const go2=()=>{
+    if(_gone)return; _gone=true;                 // 首题先到 + 全量后到，只进一次
     const mode=(QZ&&QZ.mode)||'', gN=(QZ&&QZ._groupN)||0;
     // 预取槽里的题，若正好是本组大小，沿用（"下一组"点下去即刻可用）
     const pre=(_NEXT.ids&&_NEXT.ids.length===ids.length)?_NEXT.ids:null;
@@ -1336,6 +1362,16 @@ function startQuiz(ids,title,sub,from,label){
   $('qzProg').textContent='';$('qzBar').style.width='0';
   $('qzContent').innerHTML='<div class="qload"><div class="spin"></div><p>正在加载题目详情…</p></div>';
   $('qnav').classList.remove('on');
+  // 首题优先：先只等第一题所在分片，渲染出来就先看；其余后台继续
+  const firstId=ids[0], fq=BY_ID[firstId];
+  const firstShard=fq&&(fq.shard!=null?fq.shard:(fq.unit||0));
+  const firstReady=Promise.all(needUnits([firstId]).map(u=>loadDetail(u)));
+  firstReady.then(()=>{
+    if(BY_ID[firstId]&&!BY_ID[firstId]._lite){
+      go2();                                   // 首题已可显示
+      ensureDetail(ids).catch(()=>{});         // 其余静默补
+    }
+  }).catch(()=>{});
   ensureDetail(ids).then(()=>{
     const still=needUnits(ids);
     if(still.length){
@@ -1451,29 +1487,11 @@ function markAnswer(k,fresh){
   });
   const ok=(k===q.ans);
   const box=$('expBox');box.classList.add('on');
-  let h='<div class="ansb'+(ok?'':' bad')+'"><span class="lb">正确答案</span>'+
-    '<span class="lt2">'+q.ans+'</span><span class="tx">'+esc((q.opts||[])[K.indexOf(q.ans)]||'')+'</span>';
-  if(!ok)h+='<span class="lb">你选了 '+k+'</span>';
-  h+='</div>';
-  if(q.explHead||q.expl)
-    h+='<div class="es"><span class="eh">解析</span><div class="eb">'+esc(q.explHead||q.expl)+'</div></div>';
-  if(q.explOpts&&q.explOpts.length){
-    h+='<div class="es"><span class="eh g">选项讲解</span>';
-    const m={};q.explOpts.forEach(o=>m[o.k]=o);
-    ['A','B','C','D'].forEach(l=>{
-      const o=m[l];
-      if(o)h+='<div class="ox '+(o.ok?'y':'n')+'"><span class="mk">'+(o.ok?'✓':'✕')+'</span><span class="tk"><b>'+l+'</b> · '+esc(o.text)+'</span></div>';
-      else h+='<div class="ox n na"><span class="mk">–</span><span class="tk"><b>'+l+'</b> · 原卷解析未单独说明此项</span></div>';
-    });
-    h+='</div>';
+  // 解析层未到：先占位，拉取后自动补上（不阻塞判分与选项着色）
+  if(!q._explReady&&!(q.expl||q.explHead)){
+    needExpl(q.id).then(()=>{ if(QZ.list[QZ.i]===q) renderExpl(q,k,ok); });
   }
-  if(q.know)h+='<div class="es"><span class="eh b">知识点</span><div class="eb">'+esc(q.know)+'</div></div>';
-  if(q.err)h+='<div class="es"><span class="eh r">易错项</span><div class="errb">'+esc(q.err)+'</div></div>';
-  if(q.memo)h+='<div class="es"><span class="eh y">记忆要点</span><div class="memb">'+esc(q.memo)+'</div></div>';
-  if(q.tags&&q.tags.length)h+='<div class="es"><div class="tl">'+q.tags.map(t=>'<i>'+esc(t)+'</i>').join('')+'</div></div>';
-  h+='<div class="ml">题目编号：<b>'+esc(q.qid)+'</b> ｜ 课时：<b>第'+q.lesson+'课 '+esc(q.lessonName)+'</b> ｜ 考点：<b>'+esc(q.point)+'</b><br>'+
-     '来源：<b>'+esc(q.paper)+'</b>（'+esc(q.kind||'真题')+'）｜ '+esc(q.year)+' · '+esc(q.stage)+' · 第'+q.num+'题</div>';
-  box.innerHTML=h;
+  renderExpl(q,k,ok);
   $('btnPrev').disabled=(QZ.i===0);
   $('btnNext').textContent=(QZ.i===QZ.list.length-1)?'查看结果 →':'下一题 →';
   $('actHint').textContent=ok?'答对了，看逐项讲解':'答错了，看清每个选项为什么错';
@@ -1491,6 +1509,39 @@ function markAnswer(k,fresh){
       }
     });
   }
+}
+/* 渲染「正确答案 + 解析」块。解析可能还没到，先渲染已有的，到货后由调用方重渲染。 */
+function renderExpl(q,k,ok){
+  const K=['A','B','C','D'];
+  const box=$('expBox');if(!box)return;
+  const ready=!!(q.expl||q.explHead||q.explOpts||q.know||q.err||q.memo);
+  let h='<div class="ansb'+(ok?'':' bad')+'"><span class="lb">正确答案</span>'+
+    '<span class="lt2">'+q.ans+'</span><span class="tx">'+esc((q.opts||[])[K.indexOf(q.ans)]||'')+'</span>';
+  if(!ok)h+='<span class="lb">你选了 '+k+'</span>';
+  h+='</div>';
+  if(!ready){
+    h+='<div class="es"><div class="eb" style="color:var(--ink3)">解析正在载入…</div></div>';
+  }else{
+    if(q.explHead||q.expl)
+      h+='<div class="es"><span class="eh">解析</span><div class="eb">'+esc(q.explHead||q.expl)+'</div></div>';
+    if(q.explOpts&&q.explOpts.length){
+      h+='<div class="es"><span class="eh g">选项讲解</span>';
+      const m={};q.explOpts.forEach(o=>m[o.k]=o);
+      ['A','B','C','D'].forEach(l=>{
+        const o=m[l];
+        if(o)h+='<div class="ox '+(o.ok?'y':'n')+'"><span class="mk">'+(o.ok?'✓':'✕')+'</span><span class="tk"><b>'+l+'</b> · '+esc(o.text)+'</span></div>';
+        else h+='<div class="ox n na"><span class="mk">–</span><span class="tk"><b>'+l+'</b> · 原卷解析未单独说明此项</span></div>';
+      });
+      h+='</div>';
+    }
+    if(q.know)h+='<div class="es"><span class="eh b">知识点</span><div class="eb">'+esc(q.know)+'</div></div>';
+    if(q.err)h+='<div class="es"><span class="eh r">易错项</span><div class="errb">'+esc(q.err)+'</div></div>';
+    if(q.memo)h+='<div class="es"><span class="eh y">记忆要点</span><div class="memb">'+esc(q.memo)+'</div></div>';
+    if(q.tags&&q.tags.length)h+='<div class="es"><div class="tl">'+q.tags.map(t=>'<i>'+esc(t)+'</i>').join('')+'</div></div>';
+  }
+  h+='<div class="ml">题目编号：<b>'+esc(q.qid)+'</b> ｜ 课时：<b>第'+q.lesson+'课 '+esc(q.lessonName)+'</b> ｜ 考点：<b>'+esc(q.point)+'</b><br>'+
+     '来源：<b>'+esc(q.paper)+'</b>（'+esc(q.kind||'真题')+'）｜ '+esc(q.year)+' · '+esc(q.stage)+' · 第'+q.num+'题</div>';
+  box.innerHTML=h;
 }
 function copyQid(id,el){
   const done=()=>{const t=el.querySelector('span');if(el.dataset.t){return;}
@@ -1511,6 +1562,7 @@ function retryLoad(){
   $('qzContent').innerHTML='<div class="qload"><div class="spin"></div><p>正在重新加载…</p></div>';
   Object.keys(LOADING.detail).forEach(k=>delete LOADING.detail[k]);
   Object.keys(LAZY.detail).forEach(k=>delete LAZY.detail[k]);
+  Object.keys(LAZY.expl).forEach(k=>delete LAZY.expl[k]);
   ensureDetail(r.ids).then(()=>{
     if(needUnits(r.ids).length){$('qzContent').innerHTML='<div class="qload"><div class="ei" style="font-size:26px">⚠</div><p>仍然失败，请检查网络后刷新页面。</p></div>';return;}
     startQuiz(r.ids,r.title,r.sub,r.from,r.label);
@@ -1616,6 +1668,19 @@ function clearSearch(){
   $('srchClr').classList.remove('on');runSearch();
 }
 
+/* 内容层就绪：搜索、错题本、列表摘要需要题干与解析。
+   拿题路径不等它；只有这些页面才等。 */
+let _contentReady=null;
+function contentReady(){
+  if(_contentReady)return _contentReady;
+  _contentReady=(async()=>{
+    await ready();
+    await Promise.all([0,1,2,3,4].map(u=>ensureTopic(u).catch(()=>{})));
+    await Promise.all([0,1,2,3,4].map(u=>loadExpl(u).catch(()=>{})));
+  })().finally(()=>{_contentReady=null;});
+  return _contentReady;
+}
+
 /* 检索索引：为每题建一次可搜索文本（首次检索时惰性构建） */
 let SIDX=null;
 function buildIndex(){
@@ -1639,7 +1704,8 @@ function matchOne(item,kw){
   }
   return null;
 }
-function runSearch(){
+async function runSearch(){
+  if(!_contentReady){ await contentReady(); }
   buildIndex();
   const raw=$('srchInput').value.trim();
   const words=raw.split(/\s+/).filter(Boolean);
@@ -1929,7 +1995,13 @@ function renderPaperList(ps){
       '<span class="lc">'+tag+esc(p.year)+' '+esc(p.stage)+' · '+p.ids.length+' 题</span></button>';
   }).join('');
 }
-async function openWrongPage(){ await ensureIndex(); openWrongPage2(); }
+async function openWrongPage(){
+  // 错题本要显示题干摘要，等内容层（含题干池）；先给个加载态别让人干等
+  if(!$('wrongList').innerHTML) $('wrongList').innerHTML='<div class="qload"><div class="spin"></div><p>正在载入错题…</p></div>';
+  go('wrong');
+  await contentReady();
+  openWrongPage2();
+}
 function openWrongPage2(){
   go('wrong');
   const w=LS.get('wrong',{}),wp=LS.get('wrongPick',{});
