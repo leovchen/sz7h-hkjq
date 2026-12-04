@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
+<script src="data/meta.js"></script>
 <script src="data/idx.js" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
@@ -356,6 +357,13 @@ html.no-serif .sh h2,html.no-serif .tc h3,html.no-serif .sec-h h2{font-family:va
   /* 练习页内操作条在手机上隐藏，统一走底部固定条 */
   #page-quiz .act{display:none}
 }
+
+/* ===== 轻提示 ===== */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:200;
+  background:rgba(38,34,28,.93);color:#fff;font-size:13px;line-height:1.6;
+  padding:10px 18px;border-radius:9px;opacity:0;pointer-events:none;
+  transition:.22s;max-width:80vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ===== 详情加载态 ===== */
 .qload{display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -921,8 +929,81 @@ function ensureDetail(ids){
   if(!us.length)return Promise.resolve();
   return Promise.all(us.map(u=>loadUnit(u)));
 }
+/* ===== 首页骨架：只依赖 4KB meta，索引没到也能完整渲染并可点 ===== */
+function renderMeta(){
+  const m=window.QMETA;if(!m)return false;
+  $('stQ').textContent=m.total;
+  $('stP').textContent=m.papers;
+  $('stPt').textContent=m.points;
+  $('stS').innerHTML=m.schools+'<small>所</small>';
+  if($('ftQ'))$('ftQ').textContent=m.total;
+  const nL=Object.keys(m.lessons||{}).length;
+  if($('m1l'))$('m1l').textContent=nL+' 课';
+  if($('m1p'))$('m1p').textContent=m.points+' 考点';
+  if($('m2q'))$('m2q').textContent=m.total+' 题';
+  if($('m4p'))$('m4p').textContent=m.papers+' 套';
+  if($('m5s'))$('m5s').textContent=m.schools+' 所';
+  if($('m7q'))$('m7q').textContent=m.total+' 题';
+  if($('m5c'))$('m5c').textContent=Object.keys(m.cityCount||{}).length+' 市';
+  if($('m5cq'))$('m5cq').textContent=Object.values(m.cityCount||{}).reduce((a,b)=>a+b,0)+' 题';
+  if($('m6w'))$('m6w').textContent=Object.keys(LS.get('wrong',{})).length+' 题';
+  renderMetaUnits();
+  renderMetaRanks();
+  renderMetaSchools();
+  refreshHud();
+  return true;
+}
+/* 用 meta 渲染单元/课时卡（不依赖逐题索引） */
+function renderMetaUnits(){
+  const m=window.QMETA;if(!m||!$('unitList'))return;
+  const UN=['','第一单元 史前时期','第二单元 夏商周时期','第三单元 秦汉时期','第四单元 三国两晋南北朝时期'];
+  const UND=['','原始社会与中华文明的起源（1—3课）','奴隶制王朝的更替和向封建社会的过渡（4—8课）','统一多民族封建国家的建立和巩固（9—15课）','政权分立与民族交融（16—20课）'];
+  let h='';
+  for(let u=1;u<=4;u++){
+    const ls=Object.keys(m.lessons).filter(k=>{
+      const n=+k;return n>0&&((u===1&&n<=3)||(u===2&&n>=4&&n<=8)||(u===3&&n>=9&&n<=15)||(u===4&&n>=16));
+    }).sort((a,b)=>a-b);
+    const tot=ls.reduce((a,k)=>a+m.lessons[k],0);
+    h+='<div class="ub"><button class="uh" onclick="toggleUnit(this)">'+
+      '<span class="un">0'+u+'</span><span class="ui"><b>'+UN[u]+'</b><span>'+UND[u]+'</span></span>'+
+      '<span class="uc"><b>'+tot+'</b>题</span>'+
+      '<span class="expbtn"><span class="etxt">展开课时</span><span class="car">▾</span></span></button><div class="ls">';
+    ls.forEach(k=>{
+      h+='<button class="lr" onclick="startLesson('+k+')"><span class="ln">第 '+k+' 课</span>'+
+         '<span class="lt">'+esc(m.lessonNames[k]||'')+'</span>'+
+         '<span class="lc">'+m.lessons[k]+' 题</span></button>';
+    });
+    h+='</div></div>';
+  }
+  $('unitList').innerHTML=h;
+  const f=$('unitList').querySelector('.ub');if(f)f.classList.add('open');
+}
+/* 用 meta 渲染高频考点 TOP10 */
+function renderMetaRanks(){
+  const m=window.QMETA;if(!m||!$('rankList'))return;
+  const arr=Object.entries(m.pointCount||{}).filter(([n])=>n!=='综合考查')
+    .sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const mx=arr[0]?arr[0][1]:1;
+  $('rankList').innerHTML=arr.map(([name,n],i)=>
+    '<button class="rk" onclick="startPoint(\''+esc(name)+'\')"><span class="r">'+(i+1)+'</span>'+
+    '<span class="t">'+esc(name)+'</span>'+
+    '<span class="bar"><i style="width:'+Math.round(n/mx*100)+'%"></i></span>'+
+    '<span class="c">'+n+' 题</span></button>').join('');
+}
+/* 用 meta 渲染名校卡 */
+function renderMetaSchools(){
+  const m=window.QMETA;if(!m||!$('schoolGrid'))return;
+  const F=['深圳实验学校','宝安中学','深圳高级中学','南山第二外国语','南山外国语','福田外国语','百合外国语','龙岗华附','新安中学','石岩公学','海湾中学','太子湾学校'];
+  const all=Object.keys(m.schoolCount).filter(s=>!s.includes('统考'));
+  const list=F.filter(s=>all.includes(s)).slice(0,12);
+  all.sort((a,b)=>m.schoolCount[b]-m.schoolCount[a]).forEach(s=>{if(list.length<12&&!list.includes(s))list.push(s)});
+  $('schoolGrid').innerHTML=list.map(s=>
+    '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+m.schoolCount[s]+' 题</span></button>').join('');
+}
+
 function init(){
   const idx=window.QIDX||window.QDATA||[];
+  if(!idx.length){return;}   // 索引未到：保留 meta 渲染
   Q=Array.isArray(idx[0])?idx.map(fromIdx):idx.slice();
   Q.forEach(q=>{
     BY_ID[q.id]=q;
@@ -1023,8 +1104,9 @@ function renderTipPreview(){
 /* ================= 练习引擎 ================= */
 let QZ={list:[],i:0,answers:{},title:'',sub:'',from:'home',label:'返回上一层'};
 function startQuiz(ids,title,sub,from,label){
+  if(!Q.length){toast('题库数据正在加载，请稍候…');return;}
   ids=(ids||[]).filter(id=>BY_ID[id]);
-  if(!ids.length){alert('这里暂时没有题目。');return;}
+  if(!ids.length){toast('这里暂时没有题目。');return;}
   const go2=()=>{
     QZ={list:ids.map(id=>BY_ID[id]),i:0,answers:{},title:title,sub:sub,from:from||'home',label:label||'返回上一层'};
     $('qzTitle').textContent=title;$('qzSub').textContent=sub;
@@ -1188,6 +1270,12 @@ function retryLoad(){
     if(needUnits(r.ids).length){$('qzContent').innerHTML='<div class="qload"><div class="ei" style="font-size:26px">⚠</div><p>仍然失败，请检查网络后刷新页面。</p></div>';return;}
     startQuiz(r.ids,r.title,r.sub,r.from,r.label);
   });
+}
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('on'),1900);
 }
 function nextQ(){
   const q=QZ.list[QZ.i];
@@ -1668,8 +1756,24 @@ function jumpTip(id){
 
 /* ================= 启动 ================= */
 window.addEventListener('DOMContentLoaded',()=>{
-  if(window.QIDX||window.QDATA){init();}
-  else{const s=document.createElement('script');s.src='data/idx.js';s.onload=init;document.head.appendChild(s);}
+  // 1) 先用 4KB meta 把首页渲染出来（零等待）
+  const okMeta=renderMeta();
+  if(!okMeta)console.warn('meta 未加载，首页统计为空');
+  // 2) 索引：已就绪则直接用，否则空闲/load 后拉取
+  const bootIdx=()=>{
+    if(window.QIDX){init();return;}
+    const sc=document.createElement('script');
+    sc.src='data/idx.js';
+    sc.onload=()=>{init();document.documentElement.classList.remove('lazy');};
+    sc.onerror=()=>{document.documentElement.classList.remove('lazy');};
+    document.head.appendChild(sc);
+  };
+  if(window.QIDX)init();
+  else{
+    document.documentElement.classList.add('lazy');   // 标记：索引未就绪
+    if('requestIdleCallback' in window)requestIdleCallback(bootIdx,{timeout:1200});
+    else setTimeout(bootIdx,300);
+  }
 });
 </script>
 </body>
