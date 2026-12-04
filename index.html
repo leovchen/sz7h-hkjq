@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-04-o">
+<meta name="build" content="2026-12-04-q">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261204o"></script>
+<script src="data/meta.js?v=20261204q"></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -977,7 +977,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204o');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204q');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -985,7 +985,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204o').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204q').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1040,7 +1040,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204o').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204q').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1063,7 +1063,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204o').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204q').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1075,7 +1075,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261204o').then(()=>{
+  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261204q').then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -2114,7 +2114,30 @@ function jumpTip(id){
 }
 
 /* ================= 启动 ================= */
+/* ================= Service Worker 注册 ================= */
+/* 注册放在 DOMContentLoaded 之后单独跑：不参与首屏渲染，失败也不影响使用。
+   作用是把数据/图片缓存到本地，第二次打开直接从缓存读，接近 0 秒。 */
+function initSW(){
+  if(!('serviceWorker' in navigator))return;
+  if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')return;
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).then(reg=>{
+      // 新版本就位：下次打开自动生效，不打断当前使用
+      reg.addEventListener('updatefound',()=>{
+        const nw=reg.installing;
+        if(!nw)return;
+        nw.addEventListener('statechange',()=>{
+          if(nw.state==='installed'&&navigator.serviceWorker.controller){
+            console.log('[SW] 新版本已就绪，下次打开生效');
+          }
+        });
+      });
+    }).catch(()=>{ /* 注册失败静默，不影响任何功能 */ });
+  });
+}
+
 window.addEventListener('DOMContentLoaded',()=>{
+  initSW();
   // 1) 先用 4KB meta 把首页渲染出来（零等待）
   const okMeta=renderMeta();
   if(!okMeta)console.warn('meta 未加载，首页统计为空');
@@ -2122,7 +2145,12 @@ window.addEventListener('DOMContentLoaded',()=>{
   //    这样用户点入口时多半已就绪；入口本身也会 await ready()，不会卡住
   if(indexReady())return;
   document.documentElement.classList.add('lazy');
-  const warm=()=>{ if(!indexReady()) ready().catch(()=>{}); };
+  const warm=()=>{
+    if(!indexReady()) ready().catch(()=>{});
+    // 顺带让 SW 把 d/t 数据层也补进缓存（下次拿题瞬时）
+    try{ if(navigator.serviceWorker&&navigator.serviceWorker.controller)
+      navigator.serviceWorker.controller.postMessage({type:'warm'}); }catch(e){}
+  };
   if('requestIdleCallback' in window){
     requestIdleCallback(warm,{timeout:2500});
   }else{
