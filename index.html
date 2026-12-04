@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-04-k">
+<meta name="build" content="2026-12-04-l">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261204k"></script>
+<script src="data/meta.js?v=20261204l"></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -272,9 +272,21 @@ html.no-serif .sh h2,html.no-serif .tc h3,html.no-serif .sec-h h2{font-family:va
 /* 表格内的配图：限制尺寸，避免原图把表格撑破 */
 .stem .passage-table td img.tblimg{display:block;margin:4px auto;width:auto;height:auto;
   max-width:100%;max-height:190px;object-fit:contain;border:0;background:none}
+/* 题干/正文配图：一张居中；多张自动并排一行，窄屏才换行 */
+.qimgs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;
+  gap:10px;margin:14px 0}
+.qimgs .qimg{margin:0;flex:1 1 0;min-width:0}
 .qimg{display:block;width:auto;height:auto;max-width:100%;max-height:360px;
   margin:14px auto;border-radius:6px;border:1px solid var(--line);background:#fff;
   object-fit:contain}
+/* 一行内多图时降低单图最大高度，避免把首屏撑爆 */
+.qimgs.multi .qimg{max-height:210px}
+@media(max-width:620px){
+  .qimgs.multi{gap:8px}
+  .qimgs.multi .qimg{max-height:150px}
+}
+.noimg{font-size:12px;color:var(--ink3);background:var(--card2);border:1px dashed var(--line2);
+  border-radius:8px;padding:9px 12px;margin:12px 0;line-height:1.7}
 .opts{display:grid;gap:8px;margin:19px 0 2px}
 .opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1px solid var(--line);
   border-radius:11px;background:#fff;text-align:left;transition:.13s;font-size:15px;
@@ -965,7 +977,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204k');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204l');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -973,7 +985,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204k').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204l').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1028,7 +1040,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204k').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204l').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1051,7 +1063,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204k').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204l').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1352,10 +1364,29 @@ function renderQ(){
       esc(q.qid)+'</span>'+
     '<span class="qn">'+(QZ.i+1)+'/'+QZ.list.length+'</span></div>';
   h+='<div class="stem"><p>'+esc(q.stem)+'</p>';
-  (q.stemImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" decoding="async" fetchpriority="high" alt="题目配图">');
+  if((q.stemImg||[]).length){
+    const ims=q.stemImg.length;
+    h+='<div class="qimgs'+(ims>1?' multi':'')+'">'+
+      q.stemImg.map(s=>'<img class="qimg" src="'+imgSrc(s)+'" decoding="async" fetchpriority="high" alt="题目配图">').join('')+
+      '</div>';
+  }
   (q.body||[]).forEach(b=>{if(b)h+='<p>'+esc(b)+'</p>'});
   (q.tables||[]).forEach(t=>h+=t);
-  (q.bodyImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" decoding="async" alt="题目配图">');
+  // 正文配图：若同一张图已经作为某个选项的图出现，就不再重复显示
+  const _optSet=new Set();
+  (q.optImg||[]).forEach(g=>(g||[]).forEach(x=>_optSet.add(imgSrc(x))));
+  const _hasAnyImg=(q.stemImg||[]).length||(q.bodyImg||[]).length||
+    (q.optImg||[]).some(g=>(g||[]).length)||(q.tables||[]).length;
+  if(!_hasAnyImg&&/(下图|如图|见图|右图|图中|四幅图|示意图|图示|下图所示)/.test(q.stem||'')){
+    h+='<div class="noimg">该题原卷未附配图（题干提到图，但源文件里没有这张图）；'+
+       '可结合考点与解析作答，或在原卷中查看。</div>';
+  }
+  const _bimgs=(q.bodyImg||[]).filter(s=>!(_optSet.has(imgSrc(s))&&(q.opts||[]).every(o=>!o)));
+  if(_bimgs.length){
+    h+='<div class="qimgs'+(_bimgs.length>1?' multi':'')+'">'+
+      _bimgs.map(s=>'<img class="qimg" src="'+imgSrc(s)+'" decoding="async" alt="题目配图">').join('')+
+      '</div>';
+  }
   h+='</div><div class="opts" id="optBox">';
   q.opts.forEach((o,i)=>{
     const im=(q.optImg||[])[i]||[];
