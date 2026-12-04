@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-04-q">
+<meta name="build" content="2026-12-04-r">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261204q"></script>
+<script src="data/meta.js?v=20261204r"></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -977,7 +977,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204q');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261204r');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -985,7 +985,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204q').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261204r').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1040,7 +1040,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204q').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261204r').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1063,7 +1063,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204q').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261204r').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1075,7 +1075,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261204q').then(()=>{
+  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261204r').then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1691,12 +1691,26 @@ function buildIndex(){
     opt:(q.opts||[]).join(' '),
     expl:((q.explHead||q.expl||'')+' '+(q.explOpts||[]).map(o=>o.text).join(' ')),
     point:(q.point||'')+' 第'+q.lesson+'课 '+(q.lessonName||'')+' '+((q.tags||[]).join(' ')),
-    meta:([q.paper,q.year,q.stage,q.school,q.city,q.qid,q.ans]||[]).filter(Boolean).join(' ')
+    // 题号单独成字段：它要做"精确匹配"，混在 meta 里就会搜 142 出来 1142/1420/1421
+    qid:String(q.qid||''),
+    meta:([q.paper,q.year,q.stage,q.school,q.city,q.ans]||[]).filter(Boolean).join(' ')
   }));
 }
 
 /* 把关键词拆成多个，全部命中才算（AND），并返回首个命中的字段 */
+/* 纯数字 → 先按题号精确匹配（"142" 只出第142题，不再带出 1142/1420）。
+   非纯数字 → 走原来的字段包含匹配。 */
+function isQidQuery(w){ return /^\d{1,5}$/.test(w); }
+function matchQid(item,w){
+  const q=item.qid||'';
+  if(!q)return false;
+  // 精确命中，或省略前导零也能命中（142 / 0142 都指向同一题）
+  if(q===w)return true;
+  const zn='0'.repeat(Math.max(0,q.length-w.length))+w;
+  return q===zn;
+}
 function matchOne(item,kw){
+  if(isQidQuery(kw)&&matchQid(item,kw))return {field:'qid'};
   const fields=SRCH.scope==='all'?['stem','opt','expl','point','meta']:[SRCH.scope];
   for(const f of fields){
     const t=item[f]||'';
@@ -1711,19 +1725,36 @@ async function runSearch(){
   const words=raw.split(/\s+/).filter(Boolean);
   const listEl=$('srchList'),metaEl=$('srchMeta');
   if(!words.length){
-    metaEl.textContent='输入关键词开始搜题，支持空格分隔多个词（同时命中才显示）。';
-    listEl.innerHTML='<div class="empty"><div class="ei">⌕</div><h3>全库搜题</h3><p>题干、选项、解析、考点、校名、年份、题号都能搜。<br>例如「商鞅」「丝绸之路 张骞」「广州 期中」「1521」。</p></div>';
+    metaEl.textContent='输入关键词搜题；支持空格分隔多个词（同时命中才显示）。输入纯数字＝按题号精确查找。';
+    listEl.innerHTML='<div class="empty"><div class="ei">⌕</div><h3>全库搜题</h3><p>题干、选项、解析、考点、校名、年份都能搜，<b>纯数字会按题号精确查找</b>。<br>例如「商鞅」「丝绸之路 张骞」「广州 期中」；搜题号直接输入数字，如 <b>142</b>、<b>1976</b>。</p></div>';
     return;
   }
-  const hits=[];
+  /* 纯数字输入 = 查题号：只返回题号精确命中的那一道。
+     不再把 1142/1420/1421 这类"包含 142"的题带出来，用户输入 142 就是要第142题。 */
+  const pureQid = words.length===1 && isQidQuery(words[0]);
+  const hits=[];const exactQid=[];
   for(const it of SIDX){
-    let ok=true,first=null;
+    let ok=true,first=null,qidHit=false;
     for(const w of words){
       const m=matchOne(it,w);
       if(!m){ok=false;break;}
       if(!first)first=m.field;
+      if(m.field==='qid'&&isQidQuery(w))qidHit=true;
     }
-    if(ok)hits.push({id:it.id,field:first});
+    if(!ok)continue;
+    if(pureQid&&!qidHit)continue;      // 纯题号：丢掉所有非精确命中
+    hits.push({id:it.id,field:qidHit?'qid':first,qidHit});
+    if(qidHit)exactQid.push(it.id);
+  }
+  // 多词情况下若仍命中精确题号，把它置顶
+  if(exactQid.length>1||(!pureQid&&exactQid.length)){
+    const set=new Set(exactQid);
+    hits.sort((a,b)=>(set.has(b.id)?1:0)-(set.has(a.id)?1:0));
+  }
+  if(pureQid&&!hits.length){
+    metaEl.innerHTML='没有第 <b>'+esc(words[0])+'</b> 题。全库题号范围是 1—'+Q.length+'，换个数字试试。';
+    listEl.innerHTML='<div class="empty"><div class="ei">∅</div><h3>题号不存在</h3><p>本库共 '+Q.length+' 道题，题号从 1 连编到 '+Q.length+'。</p></div>';
+    return;
   }
   SRCH.hits=hits;
   const shown=hits.slice(0,SRCH.idx+SRCH.PAGE);
@@ -1733,7 +1764,7 @@ async function runSearch(){
     listEl.innerHTML='<div class="empty"><div class="ei">∅</div><h3>没有匹配的题</h3><p>换个说法试试：缩短关键词、只搜一个词，或把筛选范围切回「全部」。</p></div>';
     return;
   }
-  const which={stem:'题干',opt:'选项',expl:'解析',point:'考点',meta:'题号/来源'};
+  const which={stem:'题干',opt:'选项',expl:'解析',point:'考点',qid:'题号',meta:'来源'};
   listEl.innerHTML=shown.map(h=>{
     const q=BY_ID[h.id];
     const stem=hl(q.stem,words);
