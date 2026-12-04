@@ -834,6 +834,12 @@ const LS={get(k,d){try{const v=localStorage.getItem('sz7h_'+k);return v?JSON.par
           set(k,v){try{localStorage.setItem('sz7h_'+k,JSON.stringify(v))}catch(e){}}};
 let HISTORY=['home'];
 const $=id=>document.getElementById(id);
+/* 图片路径兜底：无前缀自动补 images/，相对路径保持 */
+function imgSrc(p){
+  if(!p)return '';
+  if(/^(images\/|https?:|data:)/.test(p))return p;
+  return 'images/'+p.split('/').pop();
+}
 const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const UN=['','第一单元 史前时期','第二单元 夏商周时期','第三单元 秦汉时期','第四单元 三国两晋南北朝时期'];
 const UND=['','原始社会与中华文明的起源（1—3课）','奴隶制王朝的更替和向封建社会的过渡（4—8课）','统一多民族封建国家的建立和巩固（9—15课）','政权分立与民族交融（16—20课）'];
@@ -1207,16 +1213,16 @@ function renderQ(){
       esc(q.qid)+'</span>'+
     '<span class="qn">'+(QZ.i+1)+'/'+QZ.list.length+'</span></div>';
   h+='<div class="stem"><p>'+esc(q.stem)+'</p>';
-  (q.stemImg||[]).forEach(s=>h+='<img class="qimg" src="'+s+'" loading="lazy" alt="题目配图">');
+  (q.stemImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" loading="lazy" alt="题目配图">');
   (q.body||[]).forEach(b=>{if(b)h+='<p>'+esc(b)+'</p>'});
   (q.tables||[]).forEach(t=>h+=t);
-  (q.bodyImg||[]).forEach(s=>h+='<img class="qimg" src="'+s+'" loading="lazy" alt="题目配图">');
+  (q.bodyImg||[]).forEach(s=>h+='<img class="qimg" src="'+imgSrc(s)+'" loading="lazy" alt="题目配图">');
   h+='</div><div class="opts" id="optBox">';
   q.opts.forEach((o,i)=>{
     const im=(q.optImg||[])[i]||[];
     if(!o&&!im.length)return;
     h+='<button class="opt" data-k="'+K[i]+'" onclick="pick(\''+K[i]+'\')"><span class="k">'+K[i]+
-      '</span><span class="v">'+esc(o)+im.map(s=>'<img src="'+s+'" loading="lazy" alt="">').join('')+'</span></button>';
+      '</span><span class="v">'+esc(o)+im.map(s=>'<img src="'+imgSrc(s)+'" loading="lazy" alt="">').join('')+'</span></button>';
   });
   h+='</div><div class="exp" id="expBox"></div></div>'+
     '<div class="act"><button class="btn gho sm" id="btnPrev" onclick="prevQ()">上一题</button>'+
