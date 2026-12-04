@@ -889,52 +889,102 @@ function timerMarkQ(){
 }
 
 /* ================= 初始化 ================= */
-/* ============ 详情懒加载（按单元） ============ */
-const DETAIL={loaded:{},loading:{},waiting:[]};
-const IDXF=['id','qid','unit','lesson','lessonName','point','paper','year','stage',
-            'school','city','kind','level','qtype','ans','stemBrief'];
-function fromIdx(a){
-  const o={};IDXF.forEach((k,i)=>o[k]=a[i]);
-  o.stem=o.stemBrief||'';o._lite=true;return o;
-}
-function hydrate(list){
-  if(!Array.isArray(list))return;
-  // 把详情合并回 BY_ID 与 Q
-  list.forEach(full=>{
-    const base=BY_ID[full.id];
-    if(base)Object.assign(base,full,{_lite:false});
-  });
-}
-function loadUnit(u){
-  if(u==null)return Promise.resolve();
-  if(DETAIL.loaded[u])return Promise.resolve();
-  if(DETAIL.loading[u])return DETAIL.loading[u];
-  DETAIL.loading[u]=new Promise(res=>{
+/* ============ 分单元懒加载（核心 / 题干 / 详情 三层） ============ */
+const LAZY={core:{},topic:{},detail:{}};   // 已加载标记
+const LOADING={core:{},topic:{},detail:{}};
+let DICT={p:[],l:{}};
+
+/* 核心索引列：id,qid,lesson,paperIdx,year,stage,school,city,kind,level,qtype,ans,point */
+const COREF=['id','qid','lesson','_p','year','stage','school','city','kind','level','qtype','ans','point'];
+
+function loadScript(url){
+  return new Promise((res,rej)=>{
     const sc=document.createElement('script');
-    sc.src='data/d'+u+'.js';
-    sc.onload=()=>{hydrate(window['QD_'+u]);if(Array.isArray(window['QD_'+u]))DETAIL.loaded[u]=true;delete DETAIL.loading[u];res();};
-    sc.onerror=()=>{delete DETAIL.loading[u];res();};
+    sc.src=url;
+    sc.onload=()=>res();
+    sc.onerror=()=>rej(new Error('load fail '+url));
     document.head.appendChild(sc);
   });
-  return DETAIL.loading[u];
 }
+/* 字典总是最先加载（10KB） */
+async function ensureDict(){
+  if(DICT.p.length)return;
+  if(!window.QDICT){try{await loadScript('data/dict.js');}catch(e){}}
+  if(window.QDICT){DICT=window.QDICT;}
+}
+/* 按单元取核心索引（单片最大 106KB） */
+async function ensureCore(u){
+  if(LAZY.core[u])return;
+  if(LOADING.core[u])return LOADING.core[u];
+  LOADING.core[u]=loadScript('data/c'+u+'.js').then(()=>{
+    (window['QC_'+u]||[]).forEach(a=>{
+      if(BY_ID[a[0]])return;
+      const o={_lite:true,unit:u};
+      COREF.forEach((k,i)=>{ if(k!=='_p')o[k]=a[i]; });
+      o.paper=(window.QDICT.p||DICT.p)[a[3]];
+      o.lessonName=(DICT.l||{})[o.lesson]||'';
+      o.stem='';o.stemBrief='';
+      Q.push(o);BY_ID[o.id]=o;
+      indexOne(o);
+    });
+    LAZY.core[u]=true;delete LOADING.core[u];
+  }).catch(()=>{delete LOADING.core[u];});
+  return LOADING.core[u];
+}
+/* 题干池（列表摘要、搜索用） */
+async function ensureTopic(u){
+  if(LAZY.topic[u])return;
+  if(LOADING.topic[u])return LOADING.topic[u];
+  LOADING.topic[u]=loadScript('data/t'+u+'.js').then(()=>{
+    (window['QT_'+u]||[]).forEach(([id,stem])=>{
+      const q=BY_ID[id];
+      if(q){q.stem=stem;q.stemBrief=stem;}
+    });
+    LAZY.topic[u]=true;delete LOADING.topic[u];
+  }).catch(()=>{delete LOADING.topic[u];});
+  return LOADING.topic[u];
+}
+/* 详情（选项/解析/图片） */
 function needUnits(ids){
   const us=new Set();
   (ids||[]).forEach(id=>{const q=BY_ID[id];if(q&&q._lite)us.add(q.unit||0);});
   return [...us];
 }
-function ensureDetail(ids){
-  const us=needUnits(ids);
-  if(!us.length)return Promise.resolve();
-  return Promise.all(us.map(u=>loadUnit(u)));
+async function ensureDetail(ids){
+  const us=new Set();
+  (ids||[]).forEach(id=>{const q=BY_ID[id];if(q&&q._lite)us.add(q.unit||0);});
+  await Promise.all([...us].map(u=>loadDetail(u)));
 }
+async function loadDetail(u){
+  if(LAZY.detail[u])return;
+  if(LOADING.detail[u])return LOADING.detail[u];
+  LOADING.detail[u]=loadScript('data/d'+u+'.js').then(()=>{
+    hydrate(window['QD_'+u]);
+    LAZY.detail[u]=true;delete LOADING.detail[u];
+  }).catch(()=>{delete LOADING.detail[u];});
+  return LOADING.detail[u];
+}
+function hydrate(list){
+  if(!Array.isArray(list))return;
+  list.forEach(full=>{
+    const base=BY_ID[full.id];
+    if(base)Object.assign(base,full,{_lite:false});
+  });
+}
+/* 初始化所有单元的核心索引（进入列表/搜索时用） */
+async function ensureIndex(){
+  if(Q.length)return;
+  await ensureDict();
+  await Promise.all([0,1,2,3,4].map(u=>ensureCore(u)));
+  await Promise.all([0,1,2,3,4].map(u=>ensureTopic(u)));
+  document.documentElement.classList.remove('lazy');
+}
+
 /* ===== 首页骨架：只依赖 4KB meta，索引没到也能完整渲染并可点 ===== */
 function renderMeta(){
   const m=window.QMETA;if(!m)return false;
-  $('stQ').textContent=m.total;
-  $('stP').textContent=m.papers;
-  $('stPt').textContent=m.points;
-  $('stS').innerHTML=m.schools+'<small>所</small>';
+  $('stQ').textContent=m.total;$('stP').textContent=m.papers;
+  $('stPt').textContent=m.points;$('stS').innerHTML=m.schools+'<small>所</small>';
   if($('ftQ'))$('ftQ').textContent=m.total;
   const nL=Object.keys(m.lessons||{}).length;
   if($('m1l'))$('m1l').textContent=nL+' 课';
@@ -946,22 +996,17 @@ function renderMeta(){
   if($('m5c'))$('m5c').textContent=Object.keys(m.cityCount||{}).length+' 市';
   if($('m5cq'))$('m5cq').textContent=Object.values(m.cityCount||{}).reduce((a,b)=>a+b,0)+' 题';
   if($('m6w'))$('m6w').textContent=Object.keys(LS.get('wrong',{})).length+' 题';
-  renderMetaUnits();
-  renderMetaRanks();
-  renderMetaSchools();
-  refreshHud();
+  renderMetaUnits();renderMetaRanks();renderMetaSchools();refreshHud();
   return true;
 }
-/* 用 meta 渲染单元/课时卡（不依赖逐题索引） */
 function renderMetaUnits(){
   const m=window.QMETA;if(!m||!$('unitList'))return;
   const UN=['','第一单元 史前时期','第二单元 夏商周时期','第三单元 秦汉时期','第四单元 三国两晋南北朝时期'];
   const UND=['','原始社会与中华文明的起源（1—3课）','奴隶制王朝的更替和向封建社会的过渡（4—8课）','统一多民族封建国家的建立和巩固（9—15课）','政权分立与民族交融（16—20课）'];
   let h='';
   for(let u=1;u<=4;u++){
-    const ls=Object.keys(m.lessons).filter(k=>{
-      const n=+k;return n>0&&((u===1&&n<=3)||(u===2&&n>=4&&n<=8)||(u===3&&n>=9&&n<=15)||(u===4&&n>=16));
-    }).sort((a,b)=>a-b);
+    const ls=Object.keys(m.lessons||{}).map(Number).filter(n=>n>0&&(
+      (u===1&&n<=3)||(u===2&&n>=4&&n<=8)||(u===3&&n>=9&&n<=15)||(u===4&&n>=16))).sort((a,b)=>a-b);
     const tot=ls.reduce((a,k)=>a+m.lessons[k],0);
     h+='<div class="ub"><button class="uh" onclick="toggleUnit(this)">'+
       '<span class="un">0'+u+'</span><span class="ui"><b>'+UN[u]+'</b><span>'+UND[u]+'</span></span>'+
@@ -977,7 +1022,6 @@ function renderMetaUnits(){
   $('unitList').innerHTML=h;
   const f=$('unitList').querySelector('.ub');if(f)f.classList.add('open');
 }
-/* 用 meta 渲染高频考点 TOP10 */
 function renderMetaRanks(){
   const m=window.QMETA;if(!m||!$('rankList'))return;
   const arr=Object.entries(m.pointCount||{}).filter(([n])=>n!=='综合考查')
@@ -989,48 +1033,39 @@ function renderMetaRanks(){
     '<span class="bar"><i style="width:'+Math.round(n/mx*100)+'%"></i></span>'+
     '<span class="c">'+n+' 题</span></button>').join('');
 }
-/* 用 meta 渲染名校卡 */
 function renderMetaSchools(){
   const m=window.QMETA;if(!m||!$('schoolGrid'))return;
   const F=['深圳实验学校','宝安中学','深圳高级中学','南山第二外国语','南山外国语','福田外国语','百合外国语','龙岗华附','新安中学','石岩公学','海湾中学','太子湾学校'];
-  const all=Object.keys(m.schoolCount).filter(s=>!s.includes('统考'));
+  const all=Object.keys(m.schoolCount||{}).filter(s=>!s.includes('统考'));
   const list=F.filter(s=>all.includes(s)).slice(0,12);
   all.sort((a,b)=>m.schoolCount[b]-m.schoolCount[a]).forEach(s=>{if(list.length<12&&!list.includes(s))list.push(s)});
   $('schoolGrid').innerHTML=list.map(s=>
     '<button class="tile" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+m.schoolCount[s]+' 题</span></button>').join('');
 }
 
+/* 增量建索引：每加载一个单元的核心索引就调一次 */
+function indexOne(q){
+  (POINTS[q.point]=POINTS[q.point]||{name:q.point,lesson:q.lesson,unit:q.unit,ids:[],papers:new Set()}).ids.push(q.id);
+  POINTS[q.point].papers.add(q.paper);
+  (PAPERS[q.paper]=PAPERS[q.paper]||{name:q.paper,year:q.year,stage:q.stage,school:q.school,city:q.city,ids:[]}).ids.push(q.id);
+  if(q.school)SCHOOLS[q.school]=(SCHOOLS[q.school]||0)+1;
+  if(q.city&&q.city!=='深圳')CITIES[q.city]=(CITIES[q.city]||0)+1;
+  (LESSONS[q.lesson]=LESSONS[q.lesson]||{n:q.lesson,name:q.lessonName,unit:q.unit,ids:[],points:new Set()});
+  LESSONS[q.lesson].ids.push(q.id);LESSONS[q.lesson].points.add(q.point);
+  (UNITS[q.unit]=UNITS[q.unit]||{n:q.unit,ids:[]}).ids.push(q.id);
+}
+
+/* init：核心索引就绪后刷新全部视图 */
 function init(){
-  const idx=window.QIDX||window.QDATA||[];
-  if(!idx.length){return;}   // 索引未到：保留 meta 渲染
-  Q=Array.isArray(idx[0])?idx.map(fromIdx):idx.slice();
-  Q.forEach(q=>{
-    BY_ID[q.id]=q;
-    (POINTS[q.point]=POINTS[q.point]||{name:q.point,lesson:q.lesson,unit:q.unit,ids:[],papers:new Set()}).ids.push(q.id);
-    POINTS[q.point].papers.add(q.paper);
-    (PAPERS[q.paper]=PAPERS[q.paper]||{name:q.paper,year:q.year,stage:q.stage,school:q.school,city:q.city,ids:[]}).ids.push(q.id);
-    if(q.school)SCHOOLS[q.school]=(SCHOOLS[q.school]||0)+1;
-    if(q.city&&q.city!=='深圳')CITIES[q.city]=(CITIES[q.city]||0)+1;
-    (LESSONS[q.lesson]=LESSONS[q.lesson]||{n:q.lesson,name:q.lessonName,unit:q.unit,ids:[],points:new Set()});
-    LESSONS[q.lesson].ids.push(q.id);LESSONS[q.lesson].points.add(q.point);
-    (UNITS[q.unit]=UNITS[q.unit]||{n:q.unit,ids:[]}).ids.push(q.id);
-  });
+  if(!Q.length)return;
   const nS=Object.keys(SCHOOLS).filter(s=>!s.includes('统考')).length;
-  const nL=Object.keys(LESSONS).filter(k=>k>0).length;
   $('stQ').textContent=Q.length;$('stP').textContent=Object.keys(PAPERS).length;
   $('stPt').textContent=Object.keys(POINTS).length;$('stS').innerHTML=nS+'<small>所</small>';
-  $('ftQ').textContent=Q.length;
-  $('m1l').textContent=nL+' 课';$('m1p').textContent=Object.keys(POINTS).length+' 考点';
-  $('m2q').textContent=Q.length+' 题';$('m4p').textContent=Object.keys(PAPERS).length+' 套';
-  $('m5s').textContent=nS+' 所';$('m7q').textContent=Q.length+' 题';
-  $('m5c').textContent=Object.keys(CITIES).length+' 市';
-  $('m5cq').textContent=Q.filter(q=>q.city&&q.city!=='深圳').length+' 题';
-  renderSchoolGrid();renderUnits();renderRanks();renderTipPreview();renderTips();refreshHud();
-  // 后台静默预取详情，首屏不等待
-  const prefetch=()=>[0,1,2,3,4].forEach(u=>loadUnit(u));
-  if('requestIdleCallback' in window)requestIdleCallback(prefetch,{timeout:3000});
-  else setTimeout(prefetch,1200);
+  if($('ftQ'))$('ftQ').textContent=Q.length;
+  renderSchoolGrid();renderUnits();renderRanks();refreshHud();
 }
+
+
 function refreshHud(){
   const d=LS.get('done',0),r=LS.get('right',0);
   $('hudDone').textContent=d;$('hudAcc').textContent=d?Math.round(r/d*100)+'%':'–';
@@ -1264,26 +1299,12 @@ function copyQid(id,el){
 function retryLoad(){
   const r=window._retry;if(!r)return;
   $('qzContent').innerHTML='<div class="qload"><div class="spin"></div><p>正在重新加载…</p></div>';
-  Object.keys(DETAIL.loading).forEach(k=>delete DETAIL.loading[k]);
+  Object.keys(LOADING.detail).forEach(k=>delete LOADING.detail[k]);
+  Object.keys(LAZY.detail).forEach(k=>delete LAZY.detail[k]);
   ensureDetail(r.ids).then(()=>{
     if(needUnits(r.ids).length){$('qzContent').innerHTML='<div class="qload"><div class="ei" style="font-size:26px">⚠</div><p>仍然失败，请检查网络后刷新页面。</p></div>';return;}
     startQuiz(r.ids,r.title,r.sub,r.from,r.label);
   });
-}
-/* 索引按需加载：首页不需要，列表/搜索/练习才需要 */
-let IDX_P=null;
-function ensureIndex(){
-  if(Q.length)return Promise.resolve();
-  if(window.QIDX){init();return Promise.resolve();}
-  if(IDX_P)return IDX_P;
-  IDX_P=new Promise(res=>{
-    const sc=document.createElement('script');
-    sc.src='data/idx.js';
-    sc.onload=()=>{init();document.documentElement.classList.remove('lazy');res();};
-    sc.onerror=()=>{IDX_P=null;document.documentElement.classList.remove('lazy');res();};
-    document.head.appendChild(sc);
-  });
-  return IDX_P;
 }
 function toast(msg){
   let t=document.getElementById('toast');
@@ -1480,13 +1501,28 @@ function startHot(){
   ids.sort((a,b)=>BY_ID[a].lesson-BY_ID[b].lesson);
   startQuiz(ids,'高频冲刺','TOP 10 考点各抽 20 题，共 '+ids.length+' 题','home','返回首页');
 }
-async function startPoint(name){ if(!Q.length){await ensureIndex();} const p=POINTS[name];if(!p)return;
+async function startPoint(name){
+  await ensureDict();
+  if(!POINTS[name]){
+    const meta=(window.QMETA||{}).lessonPoints||{};
+    let u=0;
+    for(const k in meta){ if(meta[k]&&meta[k][name]){ u=(+k<=3?1:+k<=8?2:+k<=15?3:4); break; } }
+    if(u)await ensureCore(u);
+  }
+  const p=POINTS[name];
+  if(!p){toast('该考点数据加载失败，请重试');return;}
   const ids=[...p.ids].sort((a,b)=>a-b);
   const cur=HISTORY[HISTORY.length-1]||'home';
   startQuiz(ids,name,'第'+p.lesson+'课 '+BY_ID[p.ids[0]].lessonName+' · '+ids.length+' 题',
     cur,cur==='points'?'返回课时列表':(cur==='home'?'返回首页':'返回上一层'));
 }
-async function startLesson(n){ if(!Q.length){await ensureIndex();} const l=LESSONS[n];if(!l)return;
+async function startLesson(n){
+  // 只加载该课所属单元（第1-3课→单元1，4-8→2，9-15→3，16-20→4）
+  const u=n<=3?1:n<=8?2:n<=15?3:4;
+  await ensureDict();
+  if(!LESSONS[n])await ensureCore(u);
+  const l=LESSONS[n];
+  if(!l){toast('该课数据加载失败，请重试');return;}
   const ids=[...l.ids].sort((a,b)=>a-b);
   const cur=HISTORY[HISTORY.length-1]||'home';
   startQuiz(ids,'第 '+n+' 课 '+l.name,'该课全部 '+ids.length+' 题，按原卷顺序',
