@@ -8,7 +8,6 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <script src="data/meta.js"></script>
-<script src="data/idx.js" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -1271,6 +1270,21 @@ function retryLoad(){
     startQuiz(r.ids,r.title,r.sub,r.from,r.label);
   });
 }
+/* 索引按需加载：首页不需要，列表/搜索/练习才需要 */
+let IDX_P=null;
+function ensureIndex(){
+  if(Q.length)return Promise.resolve();
+  if(window.QIDX){init();return Promise.resolve();}
+  if(IDX_P)return IDX_P;
+  IDX_P=new Promise(res=>{
+    const sc=document.createElement('script');
+    sc.src='data/idx.js';
+    sc.onload=()=>{init();document.documentElement.classList.remove('lazy');res();};
+    sc.onerror=()=>{IDX_P=null;document.documentElement.classList.remove('lazy');res();};
+    document.head.appendChild(sc);
+  });
+  return IDX_P;
+}
 function toast(msg){
   let t=document.getElementById('toast');
   if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
@@ -1343,7 +1357,9 @@ function quitQuiz(){timerStop();goBack();}
 const SRCH={q:'',scope:'all',hits:[],idx:0,PAGE:30};
 const SCOPES=[['all','全部'],['stem','题干'],['opt','选项'],['expl','解析'],['point','考点']];
 
-function openSearch(){
+async function openSearch(){ await openSearch2(); }
+async function openSearch2(){
+  await ensureIndex();
   go('search');
   if(!$('srchInput').dataset.init){
     $('srchInput').dataset.init='1';
@@ -1464,22 +1480,19 @@ function startHot(){
   ids.sort((a,b)=>BY_ID[a].lesson-BY_ID[b].lesson);
   startQuiz(ids,'高频冲刺','TOP 10 考点各抽 20 题，共 '+ids.length+' 题','home','返回首页');
 }
-function startPoint(name){
-  const p=POINTS[name];if(!p)return;
+async function startPoint(name){ if(!Q.length){await ensureIndex();} const p=POINTS[name];if(!p)return;
   const ids=[...p.ids].sort((a,b)=>a-b);
   const cur=HISTORY[HISTORY.length-1]||'home';
   startQuiz(ids,name,'第'+p.lesson+'课 '+BY_ID[p.ids[0]].lessonName+' · '+ids.length+' 题',
     cur,cur==='points'?'返回课时列表':(cur==='home'?'返回首页':'返回上一层'));
 }
-function startLesson(n){
-  const l=LESSONS[n];if(!l)return;
+async function startLesson(n){ if(!Q.length){await ensureIndex();} const l=LESSONS[n];if(!l)return;
   const ids=[...l.ids].sort((a,b)=>a-b);
   const cur=HISTORY[HISTORY.length-1]||'home';
   startQuiz(ids,'第 '+n+' 课 '+l.name,'该课全部 '+ids.length+' 题，按原卷顺序',
     cur,cur==='points'?'返回课时列表':'返回首页');
 }
-function startSchool(s){
-  const ids=Q.filter(q=>q.school===s).sort((a,b)=>a.lesson-b.lesson).map(q=>q.id);
+async function startSchool(s){ if(!Q.length){await ensureIndex();} const ids=Q.filter(q=>q.school===s).sort((a,b)=>a.lesson-b.lesson).map(q=>q.id);
   if(!ids.length){alert('该校暂无题目。');return;}
   const ps=new Set(Q.filter(q=>q.school===s).map(q=>q.paper)).size;
   const cur=HISTORY[HISTORY.length-1]||'home';
@@ -1509,7 +1522,8 @@ function startComprehensive(){
   startQuiz(ids,'跨课综合题','朝代更替·时序·通史归纳，共 '+ids.length+' 题',cur,
     cur==='points'?'返回课时列表':'返回首页');
 }
-function startPointList(){
+async function startPointList(){ await ensureIndex(); startPointList2(); }
+function startPointList2(){
   go('points');
   $('unitFilter').innerHTML='<button class="fc on" onclick="filterUnits(0,this)">全部</button>'+
     [1,2,3,4].filter(u=>UNITS[u]).map(u=>'<button class="fc" onclick="filterUnits('+u+',this)">第'+u+'单元</button>').join('');
@@ -1541,7 +1555,8 @@ function renderPointList(u){
   $('pointList').innerHTML=h;
   if(!u){const f=$('pointList').querySelector('.ub');if(f)f.classList.add('open');}
 }
-function openSchoolList(){
+async function openSchoolList(){ await ensureIndex(); openSchoolList2(); }
+function openSchoolList2(){
   go('schools');
   const all=Object.keys(SCHOOLS).filter(s=>!s.includes('统考')).sort((a,b)=>SCHOOLS[b]-SCHOOLS[a]);
   $('schoolTotal').textContent=all.length+' 所 · '+Q.filter(q=>q.school&&!q.school.includes('统考')).length+' 题';
@@ -1554,7 +1569,8 @@ function openSchoolList(){
   const cs=Object.keys(SCHOOLS).filter(s=>s==='深圳市统考卷');
   $('cityAll').innerHTML=cs.map(s=>'<button class="tile dim" onclick="startSchool(\''+esc(s)+'\')"><b>'+esc(s)+'</b><span>'+SCHOOLS[s]+' 题</span></button>').join('')||'<p style="color:var(--ink4);font-size:12px">暂无</p>';
 }
-function openCityList(){
+async function openCityList(){ await ensureIndex(); openCityList2(); }
+function openCityList2(){
   go('cities');
   const list=Object.keys(CITIES).sort((a,b)=>CITIES[b]-CITIES[a]);
   $('cityTotal').textContent=list.length+' 个地市 · '+Q.filter(q=>q.city&&q.city!=='深圳').length+' 题';
@@ -1564,7 +1580,8 @@ function openCityList(){
   }).join('');
 }
 let PFILTER={stage:'all',year:'all'};
-function openPaperList(){
+async function openPaperList(){ await ensureIndex(); openPaperList2(); }
+function openPaperList2(){
   go('papers');
   const ps=Object.values(PAPERS).sort((a,b)=>(b.year+b.stage).localeCompare(a.year+a.stage));
   $('paperTotal').textContent=ps.length+' 套';
@@ -1654,7 +1671,8 @@ function renderPaperList(ps){
       '<span class="lc">'+tag+esc(p.year)+' '+esc(p.stage)+' · '+p.ids.length+' 题</span></button>';
   }).join('');
 }
-function openWrongPage(){
+async function openWrongPage(){ await ensureIndex(); openWrongPage2(); }
+function openWrongPage2(){
   go('wrong');
   const w=LS.get('wrong',{}),wp=LS.get('wrongPick',{});
   const ids=Object.keys(w).filter(id=>BY_ID[id]).map(Number).sort((a,b)=>BY_ID[a].lesson-BY_ID[b].lesson);
@@ -1768,12 +1786,8 @@ window.addEventListener('DOMContentLoaded',()=>{
     sc.onerror=()=>{document.documentElement.classList.remove('lazy');};
     document.head.appendChild(sc);
   };
-  if(window.QIDX)init();
-  else{
-    document.documentElement.classList.add('lazy');   // 标记：索引未就绪
-    if('requestIdleCallback' in window)requestIdleCallback(bootIdx,{timeout:1200});
-    else setTimeout(bootIdx,300);
-  }
+  if(window.QIDX){init();}
+  else{document.documentElement.classList.add('lazy');}  // 需要时再拉（见 ensureIndex）
 });
 </script>
 </body>
