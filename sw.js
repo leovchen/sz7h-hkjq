@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-04-w';
+const BUILD = '2026-12-06-a';
 const CORE_CACHE  = 'sz7h-core-'  + BUILD;
 const DATA_CACHE  = 'sz7h-data-'  + BUILD;
 const IMG_CACHE   = 'sz7h-img-'   + BUILD;
@@ -17,16 +17,14 @@ const CORE_ASSETS = [
   './index.html',
   './data/meta.js',
   './data/dict.js',
-  './data/c0.js', './data/c1.js', './data/c2.js', './data/c3.js', './data/c4.js',
   './images/pep_cover_7a.webp'
 ];
+/* 核心分片不在安装期预取：否则和首屏抢带宽（5 片 290KB）。
+   改为运行时首次请求时缓存，用户第二次打开就是秒开。 */
 
 /* 后台补缓存清单：拿题/搜索要用，但不阻塞安装 */
 const X_COUNT = 26;   // 解析片数量，随构建同步（当前 x0..x25）
-const WARM_ASSETS = [
-  './data/d0.js', './data/d1.js', './data/d2.js', './data/d3.js', './data/d4.js',
-  './data/t0.js', './data/t1.js', './data/t2.js', './data/t3.js', './data/t4.js'
-];
+const WARM_ASSETS = ['./data/d2.js','./data/d1.js','./data/t2.js','./data/t1.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -47,8 +45,8 @@ self.addEventListener('activate', e => {
       .filter(k => k.startsWith('sz7h-') && ![CORE_CACHE, DATA_CACHE, IMG_CACHE].includes(k))
       .map(k => caches.delete(k)));
     await self.clients.claim();
-    // 激活后若在线，后台把 d/t 补进来（不 await，失败无所谓）
-    if (self.navigator && self.navigator.onLine !== false) warm();
+    /* 不再在激活后立刻拉 d/t：那会和首屏/首题抢带宽。
+       等页面空闲时主动 postMessage({type:'warm'}) 再补，且只补常用片。 */
   })());
 });
 
