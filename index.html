@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-06-b">
+<meta name="build" content="2026-12-06-c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261206b" defer></script>
+<script src="data/meta.js?v=20261206c" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -978,7 +978,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261206b');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261206c');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -986,7 +986,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261206b').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261206c').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1041,7 +1041,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261206b').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261206c').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1064,7 +1064,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261206b').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261206c').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1076,7 +1076,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261206b').then(()=>{
+  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261206c').then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1143,6 +1143,7 @@ function renderMeta(){
   if($('m6w'))$('m6w').textContent=Object.keys(LS.get('wrong',{})).length+' 题';
   /* 首屏只要顶部统计 + 单元/名校骨架；重活（题库预览、技巧全文、HUD）推迟到画完再做 */
   renderMetaUnits();renderMetaRanks();renderMetaSchools();
+  renderResumeBar();
   requestAnimationFrame(()=>{
     setTimeout(()=>{
       try{ renderTipPreview();renderTips();refreshHud(); }catch(e){}
@@ -1218,6 +1219,34 @@ function init(){
 }
 
 
+/* 首页"继续上次"提示条：有存档才显示 */
+function renderResumeBar(){
+  let host=$('resumeBar');
+  if(!host){
+    /* 插在首屏 CTA 之后：用 flex 容器包裹，不破坏既有 DOM 结构 */
+    const main=document.querySelector('#page-home .wrap')||document.querySelector('#page-home');
+    if(!main)return;
+    host=document.createElement('div');
+    host.id='resumeBar';
+    host.style.cssText='margin:14px 0 0';
+    const cta=main.querySelector('.cta,.heroAct');
+    if(cta&&cta.parentNode) cta.parentNode.insertBefore(host,cta.nextSibling);
+    else main.insertBefore(host,main.firstChild);
+  }
+  const s=readSess();
+  if(!s||!s.ids||!s.ids.length){ host.innerHTML=''; host.style.display='none'; return; }
+  const done=Object.keys(s.answers||{}).length;
+  const total=s.ids.length;
+  const cur=Math.min((s.i|0)+1,total);
+  host.style.display='';
+  host.innerHTML='<button class="mode wide" onclick="resumeQuiz()" style="width:100%">'+
+    '<h3>继续上次练习</h3>'+
+    '<p>'+esc(s.title||'练习')+' · 第 '+cur+' / '+total+' 题，已答 '+done+' 题</p>'+
+    '<div class="mt"><i>点击直接从上次的位置继续</i></div>'+
+    '<span class="go">继续练习 →</span></button>';
+  return;
+}
+
 function refreshHud(){
   const d=LS.get('done',0),r=LS.get('right',0);
   $('hudDone').textContent=d;$('hudAcc').textContent=d?Math.round(r/d*100)+'%':'–';
@@ -1282,6 +1311,38 @@ function renderTipPreview(){
 /* ================= 练习引擎 ================= */
 let QZ={list:[],i:0,answers:{},title:'',sub:'',from:'home',label:'返回上一层',
   nextIds:null,nextTitle:'',nextSub:'',mode:''};
+
+/* ===== 续做存档：首页写"可中断续做"，就必须真的能续 ===== */
+const SESS_KEY='sess';
+function saveSess(){
+  try{
+    if(!QZ||!QZ.list||!QZ.list.length)return;
+    LS.set(SESS_KEY,{
+      ids:QZ.list.map(q=>q.id), i:QZ.i, answers:QZ.answers||{},
+      title:QZ.title||'', sub:QZ.sub||'', from:QZ.from||'home', label:QZ.label||'返回上一层',
+      mode:QZ.mode||'', at:Date.now()
+    });
+  }catch(e){}
+}
+function clearSess(){ try{localStorage.removeItem('sz7h_'+SESS_KEY);}catch(e){} }
+function readSess(){ return LS.get(SESS_KEY,null); }
+/* 首页/任意页调用：从存档继续 */
+async function resumeQuiz(){
+  const s=readSess();
+  if(!s||!s.ids||!s.ids.length){toast('没有可续做的练习');return;}
+  if(!indexReady())qzLoading('继续上次练习','正在恢复进度…','home','返回首页');
+  await ready();
+  const ids=s.ids.filter(id=>BY_ID[id]);
+  if(!ids.length){clearSess();toast('上次的练习已失效');return;}
+  const i=Math.min(Math.max(0,s.i|0),ids.length-1);
+  QZ={list:ids.map(id=>BY_ID[id]),i:i,answers:s.answers||{},title:s.title,sub:s.sub,
+      from:s.from||'home',label:s.label||'返回上一层',nextIds:null,nextTitle:'',nextSub:'',mode:s.mode||''};
+  $('qzTitle').textContent=QZ.title;$('qzSub').textContent=QZ.sub;
+  $('qzResult').classList.remove('on');
+  $('quizBack').textContent=QZ.label;
+  go('quiz');timerStart();renderQ();
+  toast('已恢复上次进度：第 '+(i+1)+' 题');
+}
 /* 预取下一组：抽好题号 -> 立刻在后台把题干/详情/图片拉进缓存，
    用户做完这一组时下一组已就绪，点“下一组”不用等 */
 const _NEXT={ids:null,title:'',sub:''};
@@ -1411,6 +1472,7 @@ function startQuiz(ids,title,sub,from,label){
 }
 function renderQ(){
   if(QZ.i>=QZ.list.length){showResult();return;}
+  try{ saveSess(); }catch(e){}
   const q=QZ.list[QZ.i],K=['A','B','C','D'];
   /* 详情（选项/解析）还没到位时先显示占位并拉取，避免 q.opts.forEach 报错 */
   if(!q.opts){
@@ -1528,7 +1590,7 @@ function pick(k){
   let w=LS.get('wrong',{}),wp=LS.get('wrongPick',{});
   if(ok){if(w[q.id]){delete w[q.id];delete wp[q.id];LS.set('wrong',w);LS.set('wrongPick',wp);}}
   else{w[q.id]=(w[q.id]||0)+1;wp[q.id]=k;LS.set('wrong',w);LS.set('wrongPick',wp);}
-  markAnswer(k,true);refreshHud();
+  markAnswer(k,true);refreshHud();saveSess();
 }
 function markAnswer(k,fresh){
   const q=QZ.list[QZ.i],K=['A','B','C','D'];
@@ -1638,6 +1700,7 @@ function nextQ(){
 }
 function prevQ(){if(QZ.i>0){QZ.i--;renderQ();window.scrollTo({top:0,behavior:'instant'});}}
 function showResult(){
+  clearSess();
   const n=QZ.list.length,ans=QZ.answers;
   const done=QZ.list.filter(q=>ans[q.id]).length;
   const right=QZ.list.filter(q=>ans[q.id]&&ans[q.id].right).length;
@@ -1724,12 +1787,18 @@ function clearSearch(){
 /* 内容层就绪：搜索、错题本、列表摘要需要题干与解析。
    拿题路径不等它；只有这些页面才等。 */
 let _contentReady=null;
+/* 搜索要"立刻能用"：先保证 核心索引 + 题干池（共约 1.4MB），解析层后台慢慢补。
+   解析补完后把 SIDX_FULL 置真，让下一次检索自动重建索引（含解析全文）。 */
 function contentReady(){
   if(_contentReady)return _contentReady;
   _contentReady=(async()=>{
     await ready();
     await Promise.all([0,1,2,3,4].map(u=>ensureTopic(u).catch(()=>{})));
-    await Promise.all(Array.from({length:26},(_,i)=>loadExplC(i).catch(()=>{})));
+    /* 解析层不阻塞首次检索：空闲时后台补齐 */
+    const bg=()=>Promise.all(Array.from({length:26},(_,i)=>loadExplC(i).catch(()=>{})))
+      .then(()=>{ if(SIDX){ SIDX_STAGE=1; buildIndex(); } });
+    const idle=window.requestIdleCallback||((f)=>setTimeout(f,800));
+    idle(bg);
   })().finally(()=>{_contentReady=null;});
   return _contentReady;
 }
@@ -1737,15 +1806,20 @@ function contentReady(){
 /* 检索索引：为每题建一次可搜索文本（首次检索时惰性构建） */
 let SIDX=null;
 let SIDX_FULL=false;
+let SIDX_STAGE=0;
 function buildIndex(){
   /* 题干全部到位才算"完整索引"。
      之前是"建过一次就永久复用"，若首次建在题干加载前，索引里 stem 全空，
      搜题号能中、搜正文全空，等于半废。现在：未完整 → 每次调用都尝试重建。 */
   const full=Q.length>0&&Q.every(q=>q.stem);
-  if(SIDX&&SIDX_FULL)return;      // 已是完整索引，永久复用
-  if(SIDX&&!full)return;          // 内容未齐：留着旧索引，别重建出更差的
-  // 走到这里：或没有索引、或内容已齐但索引还不完整 → 重建
-  SIDX_FULL=full;
+  const hasExpl=Q.some(q=>q.explHead||q.expl);
+  /* 用 (题干齐 / 解析齐) 两个维度判断，解析层补齐后再重建一次，
+     否则"题干齐了就算完整"，解析永远搜不到。 */
+  const stage=full?(hasExpl?2:1):0;
+  if(SIDX&&SIDX_FULL&&SIDX_STAGE>=stage)return;
+  if(SIDX&&!full&&SIDX_STAGE>0)return;   // 内容未齐且已有可用索引：先留着
+  SIDX_STAGE=stage;
+  SIDX_FULL=full&&hasExpl;
   SIDX=Q.map(q=>({
     id:q.id,
     stem:(q.stem||q.stemBrief||'')+' '+((q.body||[]).join(' ')),
