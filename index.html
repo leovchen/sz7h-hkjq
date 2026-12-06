@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-06-c">
+<meta name="build" content="2026-12-06-d">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上历史 · 选择题题库【深圳】</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261206c" defer></script>
+<script src="data/meta.js?v=20261206d" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -978,7 +978,7 @@ function loadScript(url){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261206c');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261206d');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -986,7 +986,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261206c').then(()=>{
+  LOADING.core[u]=loadScript('data/c'+u+'.js?v=20261206d').then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1041,7 +1041,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261206c').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261206d').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1064,7 +1064,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261206c').then(()=>{
+  LOADING.detail[u]=loadScript('data/d'+u+'.js?v=20261206d').then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1076,7 +1076,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261206c').then(()=>{
+  LOADING.expl[c]=loadScript('data/x'+c+'.js?v=20261206d').then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1352,6 +1352,8 @@ function prepNextGroup(n,title,sub){
   const pool=Q.filter(q=>!used.has(q.id));
   if(pool.length<2)return;
   const ids=pool.sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
+  /* 后台补齐剩余的片（不抢首题带宽） */
+  setTimeout(()=>{ if(!indexReady()) ready().catch(()=>{}); },2500);
   _NEXT.ids=ids;_NEXT.title=title;_NEXT.sub=sub;
   QZ.nextIds=ids;QZ.nextTitle=title;QZ.nextSub=sub;
   setTimeout(()=>{
@@ -1391,12 +1393,15 @@ function readySome(minCount){
   if(indexReady())return Promise.resolve();
   return (async()=>{
     await ensureDict();
-    /* 串行取片：一片到手就能抽题，避免 4 片并行互抢带宽 */
-    const order=[2,1,3,4,0];           // 从题量最大的片开始，最容易凑够一组
+    /* 串行取片：一片到手就能抽题（c2 单片就有 700+ 题，足够抽 50）。
+       不再等"凑够 minCount"，一片即走，剩下的后台补。 */
+    const order=[2,1,3,4,0];           // 从题量最大的片开始
     for(const u of order){
       if(LAZY.core[u])continue;
       try{ await ensureCore(u); }catch(e){}
-      if(Object.keys(BY_ID).length>=minCount) return;
+      if(Object.keys(BY_ID).length>=Math.min(minCount,120)) return;
+      /* 单片已能出一整组，就直接开局 */
+      if(Object.keys(BY_ID).length>=60) return;
     }
     await Promise.all([0,1,2,3,4].filter(u=>!LAZY.core[u]).map(u=>ensureCore(u).catch(()=>{})));
   })();
@@ -1956,7 +1961,11 @@ async function startRandom(n){
   if(!indexReady())qzLoading('随机练习','正在抽取题目…','home','返回首页');
   /* 够抽一组就开局，不等全库索引；后台继续补剩下的单元 */
   await readySome(n+20);
-  const ids=[...Object.values(BY_ID)].sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
+  /* 抽题范围优先"已加载的片"：首题不必再等下一片下载 */
+  let pool=Object.values(BY_ID);
+  const ids=pool.sort(()=>Math.random()-.5).slice(0,n).map(q=>q.id);
+  /* 后台补齐剩余的片（不抢首题带宽） */
+  setTimeout(()=>{ if(!indexReady()) ready().catch(()=>{}); },2500);
   QZ.mode='random';QZ._groupN=n;
   startQuiz(ids,'随机练习','从全库抽 '+ids.length+' 题自测','home','返回首页');
   // 立刻开始为下一组预热（不等做完）
